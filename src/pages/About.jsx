@@ -1,17 +1,8 @@
-import { Helmet } from "react-helmet-async";
 import MarketingFooter from "../components/MarketingFooter";
 
 export default function About() {
   return (
     <>
-      <Helmet>
-        <title>About Brandio - Brand Deal Tracker for Creators</title>
-        <meta
-          name="description"
-          content="Brandio is a professional brand deal tracker built for creators, influencers, and freelancers to manage collaborations, payments, and earnings in one place."
-        />
-        <link rel="canonical" href="https://www.brandio.world/about" />
-      </Helmet>
 
       <div className="static-page about-page">
         <section className="about-hero">

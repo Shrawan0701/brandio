@@ -1,4 +1,3 @@
-import { Helmet } from "react-helmet-async";
 import MarketingFooter from "../components/MarketingFooter";
 
 const sections = [
@@ -12,14 +11,6 @@ const sections = [
 export default function Terms() {
   return (
     <>
-      <Helmet>
-        <title>Terms & Conditions - Brandio</title>
-        <meta
-          name="description"
-          content="Read the terms and conditions for using Brandio's brand deal tracking platform."
-        />
-        <link rel="canonical" href="https://www.brandio.world/terms" />
-      </Helmet>
 
       <div className="static-page legal-page">
         <header className="legal-hero">

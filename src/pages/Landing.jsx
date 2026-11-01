@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
-import { Helmet } from "react-helmet-async";
 import MarketingFooter from "../components/MarketingFooter";
 
 const revenueData = [
@@ -37,11 +36,6 @@ export default function Landing() {
 
   return (
     <div className="brandio-landing">
-      <Helmet>
-        <title>Brandio - Brand Deals and Payments for Creators</title>
-        <meta name="description" content="Manage brand deals, deliverables, contracts, payments, and your creator portfolio in one Brandio workspace." />
-        <link rel="canonical" href="https://www.brandio.world/" />
-      </Helmet>
       <section className="bl-hero bl-reveal">
         <div className="bl-hero-copy">
           <span className="bl-kicker">Brandio for creator operators</span>

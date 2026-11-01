@@ -1,5 +1,153 @@
 {
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "brandio.world"
+        }
+      ],
+      "destination": "https://www.brandio.world/:path*",
+      "permanent": true
+    }
+  ],
   "rewrites": [
-    { "source": "/(.*)", "destination": "/" }
+    {
+      "source": "/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/features",
+      "destination": "/features/index.html"
+    },
+    {
+      "source": "/payment",
+      "destination": "/payment/index.html"
+    },
+    {
+      "source": "/faq",
+      "destination": "/faq/index.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/about/index.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact/index.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy/index.html"
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms/index.html"
+    },
+    {
+      "source": "/login",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/register",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/upgrade",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/forgot-password",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/reset-password",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/dashboard",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/deals",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/pricing",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/analytics",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/deliverables",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/deal-analyzer",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/rates",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/brands",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/money",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/inbound",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/portfolio",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/media-kit",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/contracts",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/intelligence",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/roi",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/profile",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/billing",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/deals/:path*",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/:username/work-with-me",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/:username",
+      "destination": "/profile.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/app.html"
+    }
   ]
 }

@@ -1,19 +1,10 @@
 import { Link } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
 import MarketingFooter from "../components/MarketingFooter";
 import { getPaidPlans, PRO_FEATURES } from "../utils/pricing";
 
 export default function Payment() {
   return (
     <>
-      <Helmet>
-        <title>Brandio Pricing - Plans for Creators & Influencers</title>
-        <meta
-          name="description"
-          content="Brandio Pro monthly, quarterly and yearly plans for creators. Start with 1 lifetime free deal and access every feature."
-        />
-        <link rel="canonical" href="https://www.brandio.world/pricing" />
-      </Helmet>
 
       <div className="static-page payment-page">
         <section className="payment-hero">

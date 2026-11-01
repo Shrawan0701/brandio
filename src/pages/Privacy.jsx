@@ -1,4 +1,3 @@
-import { Helmet } from "react-helmet-async";
 import MarketingFooter from "../components/MarketingFooter";
 
 const sections = [
@@ -12,14 +11,6 @@ const sections = [
 export default function Privacy() {
   return (
     <>
-      <Helmet>
-        <title>Privacy Policy - Brandio</title>
-        <meta
-          name="description"
-          content="Brandio's privacy policy explains how we collect, use, and protect your data while using our platform."
-        />
-        <link rel="canonical" href="https://www.brandio.world/privacy" />
-      </Helmet>
 
       <LegalPage
         eyebrow="Legal"

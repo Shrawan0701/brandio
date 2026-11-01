@@ -37,6 +37,7 @@ import DealWorkspace from "./pages/DealWorkspace";
 import Deliverables from "./pages/Deliverables";
 import BillingPlans from "./pages/BillingPlans";
 import { useAuth } from "./context/AuthContext";
+import RouteSeo from "./seo/RouteSeo";
 
 
 
@@ -44,6 +45,7 @@ export default function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
+        <RouteSeo />
         <AppLayout>
           <Routes>
             <Route path="/" element={<HomeRoute />} />

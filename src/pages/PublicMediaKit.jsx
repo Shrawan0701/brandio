@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link, useParams } from "react-router-dom";
+import { SITE_URL } from "../seo/metadata";
 import { fetchPublicMediaKit } from "../lib/api";
 import { formatAmount, formatCompactNumber, formatPlatform, visibleMetrics } from "../utils/portfolio";
 
@@ -24,7 +25,7 @@ export default function PublicMediaKit() {
   if (loading || error || !kit?.creator || kit.published === false) {
     const unavailable = error || kit?.published === false || (!loading && !kit?.creator);
     return <div className="creator-site cs-state">
-      <Helmet><title>{unavailable ? "Media kit unavailable" : "Loading media kit"} - Brandio</title></Helmet>
+      <Helmet><title>{unavailable ? "Media kit unavailable" : "Loading media kit"} - Brandio</title><meta name="robots" content={loading ? "index, follow" : "noindex, follow"} /></Helmet>
       <div className="cs-state-mark" aria-hidden="true">✳</div>
       <h1>{loading ? "A little creativity, on its way." : "This page is taking a break."}</h1>
       <p role="status">{loading ? "Loading creator profile…" : error || "This media kit is not published."}</p>
@@ -51,6 +52,10 @@ export default function PublicMediaKit() {
     <div className="creator-site" id="creator-top">
       <Helmet>
         <title>{name} — Creator portfolio | Brandio</title>
+        <meta name="robots" content="index, follow, max-image-preview:large" />
+        <link rel="canonical" href={`${SITE_URL}/${encodeURIComponent(publicHandle)}`} />
+        <meta property="og:title" content={`${name} — Creator portfolio | Brandio`} />
+        <meta property="og:url" content={`${SITE_URL}/${encodeURIComponent(publicHandle)}`} />
         {showAbout && creator.bio && <meta name="description" content={creator.bio} />}
       </Helmet>
       <a className="cs-skip" href="#creator-content">Skip to content</a>
