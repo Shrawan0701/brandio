@@ -1,39 +1,54 @@
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
+const AUTH_ROUTES = new Set(["/login", "/register", "/forgot-password", "/reset-password"]);
+
 export default function Navbar() {
   const { user } = useAuth();
   const { pathname } = useLocation();
-  const isAuthPage = pathname === "/login" || pathname === "/register";
+
+  if (AUTH_ROUTES.has(pathname)) {
+    return null;
+  }
 
   return (
-    <nav className={`public-nav ${isAuthPage ? "auth-public-nav" : ""}`}>
-      <Link className="public-brand" to={user ? "/dashboard" : "/"}>
-        <img src="/brandio-logo.png" alt="Brandio" className="brandio-nav-logo" />
-        <strong>Brandio</strong>
-      </Link>
+    <header className="bn-wrap">
+      <nav className="bn-nav" aria-label="Primary navigation">
+        <Link className="bn-brand" to={user ? "/dashboard" : "/"}>
+          <img src="/brandio-logo.png" alt="Brandio" className="bn-logo" />
+          <strong>Brandio</strong>
+        </Link>
 
-      {!isAuthPage && (
-        <div className="public-links">
+        <div className="bn-links">
           <NavLink to="/features">Features</NavLink>
-          <NavLink to="/payment">Pricing</NavLink>
           <NavLink to="/faq">FAQ</NavLink>
+          <NavLink to="/about">About</NavLink>
         </div>
-      )}
 
-      {!isAuthPage && (
-        <div className="public-actions">
+        <div className="bn-actions">
           {user ? (
-            <Link className="btn-start" to="/dashboard">Open app</Link>
+            <Link className="bn-start" to="/dashboard">
+              Open workspace
+            </Link>
           ) : (
             <>
-              <Link className="btn-signin" to="/login">Login</Link>
-              <Link className="btn-start" to="/register">Sign up</Link>
+              <Link className="bn-login" to="/login">
+                Log in
+              </Link>
+              <Link className="bn-start" to="/register">
+                Start free
+              </Link>
             </>
           )}
         </div>
-      )}
 
-    </nav>
+        <Link
+          className="bn-mobile-login"
+          to={user ? "/dashboard" : "/login"}
+        >
+          {user ? "Workspace" : "Log in"}
+        </Link>
+      </nav>
+    </header>
   );
 }

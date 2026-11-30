@@ -24,6 +24,10 @@ CREATE TABLE IF NOT EXISTS users (
 
   plan VARCHAR(10) DEFAULT 'free',
   plan_expiry TIMESTAMP NULL,
+  auto_renew BOOLEAN NOT NULL DEFAULT TRUE,
+  cancel_at_period_end BOOLEAN NOT NULL DEFAULT FALSE,
+  subscription_status VARCHAR(30) NOT NULL DEFAULT 'inactive',
+  dodo_subscription_id TEXT NULL,
   deal_creations_used INTEGER NOT NULL DEFAULT 0,
 
   profile_image_url TEXT NULL,
@@ -87,6 +91,11 @@ CREATE TABLE IF NOT EXISTS payments (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
 
   user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+
+  provider VARCHAR(20) NOT NULL DEFAULT 'dodo',
+  dodo_session_id TEXT NULL,
+  dodo_payment_id TEXT NULL,
+  webhook_event_id TEXT NULL,
 
   razorpay_order_id TEXT NULL,
   razorpay_payment_id TEXT NULL,
@@ -271,6 +280,24 @@ CREATE INDEX IF NOT EXISTS idx_deals_status ON deals(status);
 CREATE INDEX IF NOT EXISTS idx_deals_deal_type ON deals(user_id, deal_type);
 CREATE INDEX IF NOT EXISTS idx_deals_payment_due ON deals(payment_due_date);
 CREATE INDEX IF NOT EXISTS idx_payments_user ON payments(user_id);
+CREATE INDEX IF NOT EXISTS idx_payments_dodo_payment ON payments(dodo_payment_id);
+CREATE INDEX IF NOT EXISTS idx_payments_dodo_session ON payments(dodo_session_id);
+CREATE INDEX IF NOT EXISTS idx_payments_webhook_event ON payments(webhook_event_id);
+
+-- ===============================
+-- PUSH NOTIFICATION TOKENS (EXPO)
+-- ===============================
+CREATE TABLE IF NOT EXISTS push_tokens (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  token TEXT NOT NULL UNIQUE,
+  platform VARCHAR(20) NOT NULL DEFAULT 'unknown',
+  device_name VARCHAR(120) NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_push_tokens_user ON push_tokens(user_id);
 CREATE INDEX IF NOT EXISTS idx_portfolio_user ON portfolio_items(user_id);
 CREATE INDEX IF NOT EXISTS idx_portfolio_deal ON portfolio_items(deal_id);
 CREATE INDEX IF NOT EXISTS idx_portfolio_featured ON portfolio_items(user_id, is_featured);

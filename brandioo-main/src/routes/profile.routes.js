@@ -1,5 +1,6 @@
 import { Router } from "express";
 import {
+  deleteAccount,
   getProfileUploadSignature,
   me,
   saveProfilePhoto,
@@ -22,6 +23,7 @@ router.put("/update", updateProfile);
 router.put("/public-slug", updatePublicSlug);
 router.get("/photo/upload-signature", getProfileUploadSignature);
 router.post("/photo", saveProfilePhoto);
+router.delete("/account", deleteAccount);
 
 
 export default router;

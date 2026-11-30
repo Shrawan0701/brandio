@@ -107,7 +107,7 @@ export default function DealRoiSection({ deal, onUpdated }) {
           <div className="cr-card-head">
             <div>
               <div className="cr-card-label">Time invested</div>
-              <div className="cr-card-value">{roi.hours ? `${roi.hours}h` : "—"}</div>
+              <div className="cr-card-value">{roi.hours ? `${roi.hours}h` : "-"}</div>
             </div>
           </div>
         </div>
@@ -240,7 +240,7 @@ export default function DealRoiSection({ deal, onUpdated }) {
 
       <p className="cr-fineprint" style={{ marginTop: 12 }}>
         Net = revenue minus creator-side expenses. Hourly rate = net ÷ hours
-        spent. Only your entered values are used — nothing is fabricated.
+        spent. Only your entered values are used; nothing is fabricated.
       </p>
     </div>
   );

@@ -165,7 +165,7 @@ export default function Portfolio() {
           { label: "Campaigns", value: stats.total, note: "In your portfolio", icon: "deals" },
           { label: "Featured", value: stats.featured, note: "Your selected highlights", icon: "star", tone: "amber" },
           { label: "Public", value: stats.public, note: "Visible to brands", icon: "eye", tone: "green" },
-          { label: "Tracked views", value: stats.reach > 0 ? formatCompactNumber(stats.reach) : "—", note: "From recorded content metrics", icon: "chart", tone: "blue" }
+          { label: "Tracked views", value: stats.reach > 0 ? formatCompactNumber(stats.reach) : "-", note: "From recorded content metrics", icon: "chart", tone: "blue" }
         ]} />
 
         {/* -------------------------------- toolbar -------------------------------- */}
@@ -215,7 +215,7 @@ export default function Portfolio() {
 
               <p>
                 You have no portfolio campaigns yet. Completed deals inside
-                Brandio turn into visual proof of work in a few clicks — no
+                Brandio turn into visual proof of work in a few clicks, with no
                 spreadsheets, no screenshots lost in a camera roll.
               </p>
 

@@ -118,7 +118,7 @@ export default function ContractCard({
         </div>
 
         <p className="ct-fineprint">
-          Status tracking only — Brandio does not provide legal e-signatures.
+          Status tracking only. Brandio does not provide legal e-signatures.
         </p>
       </div>
     </div>

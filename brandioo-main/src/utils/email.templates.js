@@ -184,3 +184,45 @@ export const contractReminderTemplate = (title, brand, status) => ({
     ctaLink: `${appUrl}/contracts`
   })
 });
+
+export const subscriptionUpdatedTemplate = ({ username, action, planExpiry }) => {
+  const expiryLine = planExpiry
+    ? `<p><b>Current billing period ends:</b> ${new Date(planExpiry).toLocaleDateString()}</p>`
+    : "";
+
+  if (action === "cancelled") {
+    return {
+      subject: "Subscription cancelled - Brandio Pro",
+      html: baseTemplate({
+        title: "Subscription cancelled",
+        content: `
+          <p>Hi <b>${username || "creator"}</b>,</p>
+          <p>Your Brandio Pro subscription has been cancelled and will not renew automatically.</p>
+          <p>You keep full Pro access through the end of your current billing period.</p>
+          ${expiryLine}
+        `,
+        ctaText: "Manage Billing",
+        ctaLink: `${appUrl}/billing`
+      })
+    };
+  }
+
+  const enabled = action === "auto_renew_enabled";
+  return {
+    subject: enabled ? "Auto-renew turned on - Brandio Pro" : "Auto-renew turned off - Brandio Pro",
+    html: baseTemplate({
+      title: enabled ? "Auto-renew enabled" : "Auto-renew disabled",
+      content: `
+        <p>Hi <b>${username || "creator"}</b>,</p>
+        <p>${
+          enabled
+            ? "Automatic renewal has been enabled for your Brandio Pro subscription."
+            : "Automatic renewal has been turned off. Your Pro access stays active until the end of your paid period."
+        }</p>
+        ${expiryLine}
+      `,
+      ctaText: "Open Billing",
+      ctaLink: `${appUrl}/billing`
+    })
+  };
+};

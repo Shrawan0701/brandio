@@ -36,6 +36,7 @@ import DealAnalyzer from "./pages/DealAnalyzer";
 import DealWorkspace from "./pages/DealWorkspace";
 import Deliverables from "./pages/Deliverables";
 import BillingPlans from "./pages/BillingPlans";
+import PaymentHistory from "./pages/PaymentHistory";
 import { useAuth } from "./context/AuthContext";
 import RouteSeo from "./seo/RouteSeo";
 
@@ -215,6 +216,15 @@ export default function App() {
               element={
                 <ProtectedRoute>
                   <BillingPlans />
+                </ProtectedRoute>
+              }
+            />
+
+            <Route
+              path="/billing/history"
+              element={
+                <ProtectedRoute>
+                  <PaymentHistory />
                 </ProtectedRoute>
               }
             />

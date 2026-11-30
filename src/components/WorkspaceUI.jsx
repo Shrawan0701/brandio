@@ -5,7 +5,7 @@ export function WorkspaceHeader({ eyebrow = "Workspace", title, description, act
 }
 
 export function WorkspaceStats({ items, className = "" }) {
-  return <section className={`ws-stats ${className}`} aria-label="Page summary">{items.map(({ label, value, note, icon = "chart", tone = "purple" }) => <article className={`ws-stat ws-tone-${tone}`} key={label}><div className="ws-stat-top"><span>{label}</span><span className="ws-stat-icon"><WorkspaceIcon name={icon} /></span></div><strong>{value ?? "—"}</strong>{note && <small>{note}</small>}</article>)}</section>;
+  return <section className={`ws-stats ${className}`} aria-label="Page summary">{items.map(({ label, value, note, icon = "chart", tone = "purple" }) => <article className={`ws-stat ws-tone-${tone}`} key={label}><div className="ws-stat-top"><span>{label}</span><span className="ws-stat-icon"><WorkspaceIcon name={icon} /></span></div><strong>{value ?? "-"}</strong>{note && <small>{note}</small>}</article>)}</section>;
 }
 
 export function WorkspaceSearch({ value, onChange, placeholder = "Search…", label = "Search", className = "" }) {

@@ -51,10 +51,10 @@ export default function PublicMediaKit() {
   return (
     <div className="creator-site" id="creator-top">
       <Helmet>
-        <title>{name} — Creator portfolio | Brandio</title>
+        <title>{name} | Creator portfolio | Brandio</title>
         <meta name="robots" content="index, follow, max-image-preview:large" />
         <link rel="canonical" href={`${SITE_URL}/${encodeURIComponent(publicHandle)}`} />
-        <meta property="og:title" content={`${name} — Creator portfolio | Brandio`} />
+        <meta property="og:title" content={`${name} | Creator portfolio | Brandio`} />
         <meta property="og:url" content={`${SITE_URL}/${encodeURIComponent(publicHandle)}`} />
         {showAbout && creator.bio && <meta name="description" content={creator.bio} />}
       </Helmet>

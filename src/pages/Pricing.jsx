@@ -1,6 +1,6 @@
 import { WorkspaceHeader } from "../components/WorkspaceUI";
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, Navigate, useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { useAuth } from "../context/AuthContext";
 import { startUpgrade } from "../lib/payments";
@@ -14,8 +14,9 @@ export default function Pricing() {
   const navigate = useNavigate();
   const [toast, setToast] = useState(null);
   const [loadingPlan, setLoadingPlan] = useState("");
+  const [publicRegion, setPublicRegion] = useState("IN");
 
-  const countryCode = user?.country_code || "IN";
+  const countryCode = user ? user.country_code || "IN" : publicRegion;
   const isPro = isProActive(user);
   const plans = getPaidPlans(countryCode);
 
@@ -26,16 +27,20 @@ export default function Pricing() {
     }
     try {
       setLoadingPlan(planType);
-      await startUpgrade(planType, (updatedUser) => {
-        setUser(updatedUser);
-        navigate("/billing", {
-          replace: true,
-          state: {
-            paymentSuccess: true,
-            message: "Payment successful. Your PRO plan is now active. Welcome to Brandio!"
-          }
-        });
-      }, user.country_code);
+      await startUpgrade(
+        planType,
+        (updatedUser) => {
+          setUser(updatedUser);
+          navigate("/billing", {
+            replace: true,
+            state: {
+              paymentSuccess: true,
+              message: "Payment successful. Your PRO plan is now active. Welcome to Brandio!"
+            }
+          });
+        },
+        user.country_code
+      );
     } catch (err) {
       setToast({
         type: "error",
@@ -48,54 +53,134 @@ export default function Pricing() {
 
   if (authLoading) {
     return (
-      <div className={`pricing-page ${user ? "workspace-page" : ""}`}>
-        <div className="pricing-loading">Loading pricing...</div>
+      <div className={user ? "pricing-page workspace-page" : "bf-root"}>
+        <div className="bm-container">Loading pricing...</div>
       </div>
     );
   }
 
-  return (
-    <div className={`pricing-page ${user ? "workspace-page" : ""}`}>
-      <Helmet><title>Pricing - Brandio</title></Helmet>
+  if (!user) {
+    return (
+      <>
+        <div className="bf-root">
+          <Helmet>
+            <title>Pricing - Brandio</title>
+          </Helmet>
+          <div className="bm-container">
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: "20px", flexWrap: "wrap", marginBottom: "28px" }}>
+              <header className="bf-hero" style={{ marginBottom: 0 }}>
+                <span className="yc-kicker">
+                  <span className="yc-dot" />
+                  Plans & Billing
+                </span>
+                <h1>
+                  One workspace. Three ways to go <span className="yc-accent-gold">Pro.</span>
+                </h1>
+                <p>
+                  Every plan unlocks unlimited deals and executive reports. Toggle auto-renew or cancel anytime.
+                </p>
+              </header>
 
-      {user ? <WorkspaceHeader eyebrow="Account / Pricing" title="Find your plan" description="Every plan includes all features and unlimited deals. Choose how long you need." /> : (<header className="pricing-hero">
-        <span>Plans</span>
-        <h1>One workspace. Three ways to go Pro.</h1>
-        <p>Every plan includes all features and unlimited deals. Choose your billing period.</p>
-      </header>)}
-
-      <section className="pricing-grid">
-        {plans.map((plan) => (
-          <article className={`pricing-card ${plan.featured ? "featured" : ""}`} key={plan.id}>
-            <div className="pricing-plan-labels">{plan.badge && <span className="pricing-badge">{plan.badge}</span>}</div>
-            <div className="pricing-card-head">
-              <h2>{plan.name}</h2>
-              <p>{plan.description}</p>
+              <div className="bm-switch-bar" role="group" aria-label="Pricing region">
+                <button
+                  type="button"
+                  className={publicRegion === "IN" ? "active" : ""}
+                  onClick={() => setPublicRegion("IN")}
+                >
+                  India
+                </button>
+                <button
+                  type="button"
+                  className={publicRegion === "US" ? "active" : ""}
+                  onClick={() => setPublicRegion("US")}
+                >
+                  Global
+                </button>
+              </div>
             </div>
-            <div className="pricing-price">
-              <strong>{plan.price}</strong>
-              <span>{plan.cadence}</span>
-              <small>{plan.detail}</small>
+
+            <div className="bf-plan-matrix">
+              {plans.map((plan) => (
+                <article className={`bf-plan-col ${plan.featured ? "featured" : ""}`} key={plan.id}>
+                  <div>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "8px", marginBottom: "14px" }}>
+                      <span
+                        style={{
+                          fontFamily: "var(--yc-mono)",
+                          fontSize: "11px",
+                          fontWeight: 700,
+                          textTransform: "uppercase",
+                          color: plan.featured ? "var(--yc-ember)" : "var(--yc-gold)"
+                        }}
+                      >
+                        {plan.name}
+                      </span>
+                      {plan.badge && (
+                        <span
+                          style={{
+                            fontFamily: "var(--yc-mono)",
+                            fontSize: "10px",
+                            fontWeight: 700,
+                            padding: "3px 9px",
+                            borderRadius: "999px",
+                            border: "1px solid var(--yc-ember)",
+                            color: "var(--yc-ivory)"
+                          }}
+                        >
+                          {plan.badge}
+                        </span>
+                      )}
+                    </div>
+                    <div className="bf-plan-price">{plan.price}</div>
+                    <p
+                      style={{
+                        fontSize: "13px",
+                        margin: "8px 0 0",
+                        color: "var(--yc-muted)",
+                        fontFamily: "var(--yc-mono)"
+                      }}
+                    >
+                      {plan.cadence} · {plan.detail}
+                    </p>
+                  </div>
+
+                  <ul className="bf-plan-list">
+                    {PRO_FEATURES.map((feature) => (
+                      <li key={feature}>
+                        <i />
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <button
+                    type="button"
+                    className={`bm-btn ${plan.featured ? "bm-btn-ivory" : "bm-btn-ghost"}`}
+                    style={{ width: "100%" }}
+                    onClick={() => handleUpgrade(plan.id)}
+                  >
+                    Create free account
+                  </button>
+                </article>
+              ))}
             </div>
-            <ul>
-              {PRO_FEATURES.map((feature) => <li key={feature}>{feature}</li>)}
-            </ul>
-            <button disabled={Boolean(loadingPlan)} onClick={() => handleUpgrade(plan.id)}>
-              {loadingPlan === plan.id ? "Opening checkout..." : !user ? "Create account" : isPro ? `Extend ${plan.name.replace("Pro ", "")}` : `Choose ${plan.name.replace("Pro ", "")}`}
-            </button>
-          </article>
-        ))}
-      </section>
 
-      <div className="pricing-footer">
-        <p>Start with 1 lifetime free deal and access every feature. Upgrade when you need more deals. Deleting a deal does not reset the free allowance.</p>
-        {!user && <p><Link to="/register">Try your first deal free</Link></p>}
-        <p>Secure Razorpay payments. Renew manually; no automatic recurring billing.</p>
-        <p>Contact <a href="mailto:support@brandio.world">support@brandio.world</a> for any help.</p>
-      </div>
+            <div className="bf-legal-card" style={{ marginTop: "32px" }}>
+              <p style={{ margin: 0 }}>
+                Start free on your first brand deal and access every feature.{" "}
+                <Link to="/register" style={{ fontWeight: 700, color: "var(--yc-gold)" }}>
+                  Create your free studio
+                </Link>{" "}
+                or write to <a href="mailto:support@brandio.world" style={{ color: "var(--yc-ivory)" }}>support@brandio.world</a> for help.
+              </p>
+            </div>
+          </div>
+        </div>
+        <MarketingFooter />
+        {toast && <Toast type={toast.type} message={toast.message} onClose={() => setToast(null)} />}
+      </>
+    );
+  }
 
-      {!user && <MarketingFooter />}
-      {toast && <Toast type={toast.type} message={toast.message} onClose={() => setToast(null)} />}
-    </div>
-  );
+  return <Navigate to="/billing" replace />;
 }

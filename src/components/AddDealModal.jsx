@@ -39,7 +39,7 @@ export default function AddDealModal({ onClose, onCreated, totalDeals = 0, initi
       <ModalShell onClose={onClose} title="Upgrade to add more deals" compact>
         <div className="add-deal-paywall">
           <h3>Unlock unlimited brand deals</h3>
-          <p>You’ve used your 1 lifetime free deal. All Brandio features remain available for it. Upgrade to create more deals.</p>
+
           <button onClick={() => navigate("/pricing")}>View plans and upgrade</button>
         </div>
       </ModalShell>
@@ -61,10 +61,10 @@ export default function AddDealModal({ onClose, onCreated, totalDeals = 0, initi
       form.deal_type === "hybrid"
         ? fixedAmount + commissionEarned
         : commissionDeal
-        ? commissionEarned
-        : form.deal_type === "paid"
-        ? num(form.amount)
-        : 0;
+          ? commissionEarned
+          : form.deal_type === "paid"
+            ? num(form.amount)
+            : 0;
 
     try {
       const res = await api.post("/deals", {

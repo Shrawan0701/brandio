@@ -1,0 +1,36 @@
+{
+  "expo": {
+    "name": "Brandio",
+    "slug": "brandio",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "brandio",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#F4EFE4",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "world.brandio.app"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0A0B0D"
+      },
+      "package": "world.brandio.app"
+    },
+    "plugins": [
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#E85D2A"
+        }
+      ],
+      "expo-secure-store"
+    ],
+    "extra": {
+      "apiBaseUrl": "http://localhost:5000"
+    }
+  }
+}

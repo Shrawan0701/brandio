@@ -2,27 +2,77 @@ import { Link } from "react-router-dom";
 
 export default function MarketingFooter() {
   return (
-    <footer className="mk-footer">
-      <div className="mk-footer-top">
-        <div>
-          <h3>Brandio</h3>
-          <p>The Business OS for Creators. Manage every brand collaboration from opportunity to payment.</p>
+    <footer className="bm-footer">
+      <div className="bm-container">
+        <div className="bm-footer-grid">
+          <div className="bm-footer-brand">
+            <h3>Brandio</h3>
+            <p>
+              The operating studio for modern creator partnerships. Run every collaboration from pitch to payout cleanly.
+            </p>
+            <a className="bm-footer-mail" href="mailto:support@brandio.world?subject=Brandio%20Support">
+              support@brandio.world · Mon - Sat UTC
+            </a>
+          </div>
+
+          <FooterCol
+            title="Product"
+            links={[
+              ["Overview", "/dashboard"],
+              ["Deals", "/deals"],
+              ["Brands CRM", "/brands"],
+              ["Deliverables", "/deliverables"],
+              ["Money", "/money"],
+              ["Analytics", "/analytics"],
+              ["Media Kit", "/media-kit"]
+            ]}
+          />
+          <FooterCol
+            title="Company"
+            links={[
+              ["About", "/about"],
+              ["Contact", "/contact"],
+              ["FAQ", "/faq"]
+            ]}
+          />
+          <FooterCol
+            title="Resources"
+            links={[
+              ["Features", "/features"],
+              ["Support", "/contact"]
+            ]}
+          />
+          <FooterCol
+            title="Legal"
+            links={[
+              ["Privacy Policy", "/privacy"],
+              ["Terms & Conditions", "/terms"]
+            ]}
+          />
         </div>
-        <FooterCol title="Product" links={[["Dashboard", "/dashboard"], ["Deals", "/dashboard"], ["Brands", "/brands"], ["Deliverables", "/deliverables"], ["Money", "/money"], ["Intelligence", "/intelligence"], ["Media Kit", "/profile"]]} />
-        <FooterCol title="Company" links={[["About", "/about"], ["Contact", "/contact"], ["FAQ", "/faq"]]} />
-        <FooterCol title="Resources" links={[["Features", "/features"], ["Pricing", "/payment"], ["Support", "/contact"]]} />
-        <FooterCol title="Legal" links={[["Privacy", "/privacy"], ["Terms", "/terms"]]} />
+
+        <div className="bm-footer-bottom">
+          <span>© 2026 Brandio. All rights reserved.</span>
+
+        </div>
       </div>
-      <div className="mk-footer-bottom">© 2026 Brandio. All rights reserved.</div>
+
+      <div className="bm-footer-mark" aria-hidden="true">
+        Brandio
+      </div>
     </footer>
   );
 }
 
 function FooterCol({ title, links }) {
   return (
-    <div>
+    <div className="bm-footer-col">
       <h4>{title}</h4>
-      {links.map(([label, to]) => <Link to={to} key={label}>{label}</Link>)}
+      {links.map(([label, to]) => (
+        <Link to={to} key={label}>
+          {label}
+        </Link>
+      ))}
     </div>
   );
 }

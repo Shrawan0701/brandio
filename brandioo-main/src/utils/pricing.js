@@ -23,3 +23,20 @@ export const getPricing = (countryCode, planType) => {
 
   return countryPricing[planType];
 };
+
+export const getDodoProductId = (countryCode, planType) => {
+  if (!isValidPlanType(planType)) throw new Error("Invalid plan");
+  const suffix = planType.toUpperCase();
+  const region = countryCode === "IN" ? "IN" : "USD";
+  const productId =
+    process.env[`DODO_PRODUCT_${region}_${suffix}`] ||
+    process.env[`DODO_PRODUCT_${suffix}`];
+
+  if (!productId) {
+    const err = new Error(`Dodo product ID is not configured for ${region} ${planType}`);
+    err.status = 503;
+    throw err;
+  }
+
+  return productId.trim();
+};

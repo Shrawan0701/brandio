@@ -216,7 +216,6 @@ export default function MediaKit() {
               services: "Services",
               selected_work: "Selected work",
               brand_experience: "Brand experience",
-              testimonials: "Testimonials",
               collaboration_preferences: "Collaboration preferences"
             }).map(([key, label]) => (
               <label className="mk-visibility-row" key={key}><span>{label}</span><input className="mk-switch" type="checkbox" checked={kit.visibility?.[key] !== false} onChange={(e) => updateNested("visibility", { [key]: e.target.checked })} /></label>

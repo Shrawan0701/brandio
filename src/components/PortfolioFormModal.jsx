@@ -194,7 +194,7 @@ export default function PortfolioFormModal({
             onChange={(e) => setCampaignTitle(e.target.value)}
           />
           <div className="pf-help">
-            Give the collaboration a name — this is the headline on your card.
+            Give the collaboration a name; this is the headline on your card.
           </div>
         </div>
 
@@ -207,7 +207,7 @@ export default function PortfolioFormModal({
             onChange={(e) => setDeliverablesInput(e.target.value)}
           />
           <div className="pf-help">
-            Separate with commas — up to 8 deliverables.
+            Separate with commas (up to 8 deliverables).
           </div>
         </div>
 

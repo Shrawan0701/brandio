@@ -41,7 +41,7 @@ export const computeDealRoi = (deal) => {
 
 export const money = (value, currency) => {
   const n = toNum(value);
-  if (n === null) return "—";
+  if (n === null) return "-";
   const symbol = currency === "$" ? "$" : "₹";
   return `${symbol}${n.toLocaleString("en-IN", { maximumFractionDigits: 2 })}`;
 };

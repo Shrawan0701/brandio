@@ -5,6 +5,7 @@ import {
 } from "../services/auth.service.js";
 import { signToken } from "../utils/jwt.js";
 import { sendPasswordResetOtp, sendWelcomeEmail } from "../services/email.service.js";
+import { createNotificationOnce } from "../services/notification.service.js";
 import pool from "../config/db.js";
 import bcrypt from "bcrypt";
 
@@ -36,11 +37,21 @@ export const register = async (req, res) => {
 
     const token = signToken({ id: user.id });
 
-    // fire-and-forget email (do NOT await)
+    // fire-and-forget email + in-app/push welcome (do NOT await)
     sendWelcomeEmail({
       to: user.email,
       username: user.username,
       userId: user.id
+    }).catch(() => {});
+
+    createNotificationOnce({
+      userId: user.id,
+      eventKey: `welcome:${user.id}`,
+      type: "welcome",
+      title: "Welcome to Brandio",
+      message: "Your creator workspace is ready. Add your first deal or share your Media Kit.",
+      entityType: "user",
+      actionUrl: "/deals"
     }).catch(() => {});
 
     return res
@@ -114,13 +125,12 @@ export const sendResetOTP = async (req, res) => {
   }
 
   const otp = Math.floor(100000 + Math.random() * 900000).toString();
-  const expiry = new Date(Date.now() + 10 * 60 * 1000); // 10 mins
 
   await pool.query(
     `UPDATE users
-     SET reset_otp=$1, reset_otp_expiry=$2
-     WHERE email=$3`,
-    [otp, expiry, email]
+     SET reset_otp=$1, reset_otp_expiry=NOW() + INTERVAL '10 minutes'
+     WHERE email=$2`,
+    [otp, email]
   );
 
   try {
@@ -138,14 +148,14 @@ export const sendResetOTP = async (req, res) => {
 export const resetPassword = async (req, res) => {
   const email = cleanEmail(req.body.email);
   const otp = cleanText(req.body.otp, 6);
-  const password = req.body.password;
+  const password = req.body.password || req.body.newPassword;
 
   if (!validEmail(email) || !/^\d{6}$/.test(otp) || !validPassword(password)) {
-    return res.status(400).json({ message: "Invalid request" });
+    return res.status(400).json({ message: "Enter a valid email, 6-digit OTP, and 8+ character password" });
   }
 
   const user = await pool.query(
-    `SELECT id, reset_otp, reset_otp_expiry
+    `SELECT id, reset_otp, (reset_otp_expiry IS NULL OR reset_otp_expiry < NOW()) AS otp_expired
      FROM users WHERE email=$1`,
     [email]
   );
@@ -155,8 +165,8 @@ export const resetPassword = async (req, res) => {
   }
 
   if (
-    user.rows[0].reset_otp !== otp ||
-    new Date(user.rows[0].reset_otp_expiry) < new Date()
+    String(user.rows[0].reset_otp || "").trim() !== otp ||
+    user.rows[0].otp_expired
   ) {
     return res.status(400).json({ message: "Invalid or expired OTP" });
   }

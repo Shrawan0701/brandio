@@ -14,7 +14,7 @@ export default function AppLayout({ children }) {
     "/login", "/register", "/upgrade", "/about", "/contact", "/privacy",
     "/terms", "/forgot-password", "/reset-password", "/payment", "/features",
     "/faq", "/dashboard", "/deals", "/pricing", "/analytics", "/deliverables", "/deal-analyzer", "/rates", "/brands", "/money", "/inbound", "/portfolio", "/media-kit",
-    "/contracts", "/intelligence", "/roi", "/profile", "/billing"
+    "/contracts", "/intelligence", "/roi", "/profile", "/billing", "/billing/history"
   ]);
   const publicSingleSegment = /^\/[^/]+\/?$/.test(location.pathname);
   const hideNav =
@@ -24,7 +24,7 @@ export default function AppLayout({ children }) {
   const shellPaths = new Set([
     "/dashboard", "/deals", "/analytics", "/deliverables", "/deal-analyzer", "/rates",
     "/brands", "/money", "/inbound", "/portfolio", "/media-kit", "/contracts",
-    "/intelligence", "/roi", "/profile", "/pricing", "/billing"
+    "/intelligence", "/roi", "/profile", "/pricing", "/billing", "/billing/history"
   ]);
   const isDealWorkspace = /^\/deals\/[^/]+\/?$/.test(location.pathname);
   const useShell = user && (shellPaths.has(location.pathname) || isDealWorkspace) && !hideNav;
@@ -89,7 +89,7 @@ export default function AppLayout({ children }) {
               <h1>{pageMeta.title}</h1>
             </div>
             <div className="app-topbar-right">
-              <Link to="/deal-analyzer" className="app-search">Analyze a deal</Link>
+              <Link to="/media-kit" className="app-search">Media Kit</Link>
               <NotificationBell />
               <button className="app-avatar" onClick={() => navigate("/profile")}>
                 {(user.username || "U").slice(0, 1).toUpperCase()}
@@ -126,7 +126,7 @@ const navGroups = [
       ["Brands", "/brands", "BR"],
       ["Deliverables", "/deliverables", "DV"],
       ["Money", "/money", "MO"],
-     
+      ["Analytics", "/analytics", "AN"],
       ["Intelligence", "/intelligence", "AI"]
     ]
   },
@@ -146,8 +146,7 @@ const navGroups = [
     label: "Account",
     items: [
       ["Profile", "/profile", "PR"],
-      ["Billing / Plans", "/billing", "BP"],
-      ["Pricing", "/pricing", "ST"]
+      ["Billing / Plans", "/billing", "BP"]
     ]
   }
 ];
@@ -195,6 +194,7 @@ function getPageMeta(pathname) {
     "/roi": ["Intelligence", "Deal ROI"],
     "/profile": ["Account", "Profile"],
     "/billing": ["Account", "Billing & Plans"],
+    "/billing/history": ["Account", "Payment History"],
     "/pricing": ["Account", "Plan and billing"]
   };
   const [group, title] = map[pathname] || ["Workspace", "Brandio"];

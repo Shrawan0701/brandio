@@ -1,4 +1,5 @@
 import pool from "../config/db.js";
+import { sendPushToUser } from "./push.service.js";
 
 const toText = (value, max = 500) => String(value || "").trim().slice(0, max);
 
@@ -63,7 +64,21 @@ export const createNotificationOnce = async ({
 
     await client.query(`UPDATE notification_events SET status='sent' WHERE id=$1`, [event.rows[0].id]);
     await client.query("COMMIT");
-    return notification.rows[0];
+
+    const created = notification.rows[0];
+    sendPushToUser(userId, {
+      title: created.title,
+      body: created.message,
+      data: {
+        notificationId: created.id,
+        type: created.type,
+        entityType: created.entity_type,
+        entityId: created.entity_id,
+        actionUrl: created.action_url
+      }
+    }).catch(() => {});
+
+    return created;
   } catch (err) {
     await client.query("ROLLBACK");
     throw err;

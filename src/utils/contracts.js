@@ -32,9 +32,9 @@ export const statusInfo = (contract) =>
   };
 
 export const formatShortDate = (value) => {
-  if (!value) return "—";
+  if (!value) return "-";
   const d = new Date(`${String(value).slice(0, 10)}T00:00:00`);
-  if (Number.isNaN(d.getTime())) return "—";
+  if (Number.isNaN(d.getTime())) return "-";
   return d.toLocaleDateString(undefined, {
     month: "short",
     day: "numeric"
@@ -42,9 +42,9 @@ export const formatShortDate = (value) => {
 };
 
 export const formatFullDate = (value) => {
-  if (!value) return "—";
+  if (!value) return "-";
   const d = new Date(`${String(value).slice(0, 10)}T00:00:00`);
-  if (Number.isNaN(d.getTime())) return "—";
+  if (Number.isNaN(d.getTime())) return "-";
   return d.toLocaleDateString(undefined, {
     month: "short",
     day: "numeric",

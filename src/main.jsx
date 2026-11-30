@@ -32,6 +32,7 @@ import "./styles/dashboard-overview.css";
 import "./styles/workspace-ui.css";
 import "./styles/public-info.css";
 import "./styles/landing-polish.css";
+import "./styles/marketing-v2.css";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>

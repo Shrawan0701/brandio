@@ -15,7 +15,7 @@ export default function ContractUploadModal({
   showToast
 }) {
   const [title, setTitle] = useState(
-    existing?.title || (deal ? `${deal.brand_name} — Contract` : "Contract")
+    existing?.title || (deal ? `${deal.brand_name} - Contract` : "Contract")
   );
   const [expiresAt, setExpiresAt] = useState(
     existing?.expires_at ? String(existing.expires_at).slice(0, 10) : ""
@@ -67,7 +67,7 @@ export default function ContractUploadModal({
           value={title}
           maxLength={150}
           onChange={(e) => setTitle(e.target.value)}
-          placeholder="Nike — Q4 Collaboration Agreement"
+          placeholder="Nike - Q4 Collaboration Agreement"
         />
 
         <div className="ct-row">

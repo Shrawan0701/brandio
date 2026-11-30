@@ -70,7 +70,7 @@ export const processReminders = async () => {
         message: `You have scheduled content for ${deal.brand_name} today.`,
         entityType: "deal",
         entityId: deal.id,
-        actionUrl: "/deals"
+        actionUrl: `/deals/${deal.id}`
       }
     });
   }
@@ -105,7 +105,7 @@ export const processReminders = async () => {
         message: `${deal.currency} ${deal.amount} from ${deal.brand_name} is due tomorrow.`,
         entityType: "deal",
         entityId: deal.id,
-        actionUrl: "/money"
+        actionUrl: `/deals/${deal.id}`
       }
     });
   }
@@ -138,7 +138,7 @@ export const processReminders = async () => {
         message: `${deal.currency} ${deal.amount} from ${deal.brand_name} is due today.`,
         entityType: "deal",
         entityId: deal.id,
-        actionUrl: "/money"
+        actionUrl: `/deals/${deal.id}`
       }
     });
   }
@@ -171,7 +171,7 @@ export const processReminders = async () => {
         message: `${deal.currency} ${deal.amount} from ${deal.brand_name} is overdue.`,
         entityType: "deal",
         entityId: deal.id,
-        actionUrl: "/money"
+        actionUrl: `/deals/${deal.id}`
       }
     });
   }

@@ -215,7 +215,7 @@ export const deleteDeliverable = async (deliverableId) => {
 
 export const exportAnalyticsCSV = async () => {
   const res = await api.get("/analytics/export", {
-    responseType: "blob", // 🔥 IMPORTANT
+    responseType: "blob",
   });
 
   const blob = new Blob([res.data], {
@@ -227,6 +227,29 @@ export const exportAnalyticsCSV = async () => {
 
   link.href = url;
   link.download = "brandio-analytics.csv";
+
+  document.body.appendChild(link);
+  link.click();
+
+  link.remove();
+  window.URL.revokeObjectURL(url);
+};
+
+export const exportAnalyticsPDF = async (currency) => {
+  const res = await api.get("/analytics/export-pdf", {
+    params: currency ? { currency } : {},
+    responseType: "blob",
+  });
+
+  const blob = new Blob([res.data], {
+    type: "application/pdf",
+  });
+
+  const url = window.URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "brandio-analytics-report.pdf";
 
   document.body.appendChild(link);
   link.click();
@@ -445,6 +468,26 @@ export const uploadProfilePhoto = async (file) => {
 ====================== */
 export const deleteDeal = async (dealId) => {
   const res = await api.delete(`/deals/${dealId}`);
+  return res.data;
+};
+
+export const updateSubscriptionAutoRenew = async (autoRenew) => {
+  const res = await api.patch("/payments/subscription/auto-renew", { autoRenew });
+  return res.data;
+};
+
+export const fetchPaymentHistory = async () => {
+  const res = await api.get("/payments/history");
+  return res.data;
+};
+
+export const cancelSubscription = async (reason) => {
+  const res = await api.post("/payments/subscription/cancel", { reason });
+  return res.data;
+};
+
+export const deleteAccount = async () => {
+  const res = await api.delete("/profile/account");
   return res.data;
 };
 

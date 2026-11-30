@@ -11,9 +11,9 @@ import { currencySymbol } from "../utils/deals";
    Computed ONLY from data the creator entered. */
 
 const money = (v, currency = "\u20B9") => {
-  if (v == null) return "—";
+  if (v == null) return "-";
   const n = Number(v);
-  if (!Number.isFinite(n)) return "—";
+  if (!Number.isFinite(n)) return "-";
   const abs = Math.abs(n);
   const isUsd = currency === "USD" || currency === "$";
   const str =
@@ -78,7 +78,7 @@ export default function Roi() {
 
   const barList = (rows, valueKey) => {
     const items = (rows || [])
-      .map((r) => ({ name: r.name || r.brand_name || r.platform || "—", value: Number(r[valueKey]) || 0, hours: Number(r.hours) || 0 }))
+      .map((r) => ({ name: r.name || r.brand_name || r.platform || "-", value: Number(r[valueKey]) || 0, hours: Number(r.hours) || 0 }))
       .filter((r) => r.value !== 0 || r.hours !== 0)
       .sort((a, b) => b.value - a.value)
       .slice(0, 8);
@@ -173,7 +173,7 @@ export default function Roi() {
     <div className="cr-shell workspace-page">
       <Helmet>
         <title>Deal ROI - Brandio</title>
-        <meta name="description" content="Creator-side ROI for completed brand deals — net earnings, hourly rate, expenses and revenue over time." />
+        <meta name="description" content="Creator-side ROI for completed brand deals: net earnings, hourly rate, expenses and revenue over time." />
       </Helmet>
 
       <WorkspaceHeader eyebrow="Intelligence / Deal ROI" title="Deal ROI" description="Understand what your campaigns earn after the time and expenses you record." />
@@ -181,8 +181,8 @@ export default function Roi() {
       <WorkspaceStats items={[
         { label: "Net earnings", value: money(view.net, view.currency), note: `${view.tracked} tracked deals`, icon: "money" },
         { label: "Expenses", value: money(view.expenses, view.currency), note: "Recorded campaign costs", icon: "file", tone: "amber" },
-        { label: "Hours invested", value: view.hours > 0 ? `${view.hours}h` : "—", note: "Creator-entered time", icon: "clock", tone: "blue" },
-        { label: "Average hourly", value: view.hourly !== null && Number.isFinite(view.hourly) ? money(view.hourly, view.currency) + "/h" : "—", note: "Only deals with hours logged", icon: "chart", tone: "green" }
+        { label: "Hours invested", value: view.hours > 0 ? `${view.hours}h` : "-", note: "Creator-entered time", icon: "clock", tone: "blue" },
+        { label: "Average hourly", value: view.hourly !== null && Number.isFinite(view.hourly) ? money(view.hourly, view.currency) + "/h" : "-", note: "Only deals with hours logged", icon: "chart", tone: "green" }
       ]} />
 
       <div className="cr-section">
@@ -204,7 +204,7 @@ export default function Roi() {
           ) : (
             <div className="cr-insight cr-insight-amber">
               <div className="cr-insight-title">Effective hourly rate</div>
-              <p className="cr-insight-ink">Not enough data — log <strong>hours spent</strong> on completed deals to compute your real hourly rate.</p>
+              <p className="cr-insight-ink">Not enough data: log <strong>hours spent</strong> on completed deals to compute your real hourly rate.</p>
             </div>
           )}
         </div>
@@ -251,8 +251,8 @@ export default function Roi() {
                 {view.top.map((d) => { const roi = d.roi || computeDealRoi(d); return (
                   <tr key={d.id}>
                     <td className="cr-table-name">{d.title || `${d.brand_name || "Deal"} #${d.id}`}<small>{d.roi_notes ? d.roi_notes.slice(0, 48) : ""}</small></td>
-                    <td>{d.brand_name || "—"}</td>
-                    <td>{d.platform_custom || d.platform || "—"}</td>
+                    <td>{d.brand_name || "-"}</td>
+                    <td>{d.platform_custom || d.platform || "-"}</td>
                     <td className="cr-table-amount" style={{ textAlign: "right" }}>{money(roi.revenue, d.currency)}</td>
                     <td style={{ textAlign: "right" }}>{money(roi.expenses, d.currency)}</td>
                     <td className="cr-table-amount" style={{ textAlign: "right" }}>{money(roi.net, d.currency)}</td>

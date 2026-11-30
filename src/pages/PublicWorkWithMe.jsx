@@ -4,14 +4,12 @@ import { Link, useParams } from "react-router-dom";
 import { fetchCreatorWorkPage, submitInboundInquiry } from "../lib/api";
 
 const initial = {
-  campaign_type: "", platform: "", budget: "", deliverables: "", deadline: "",
-  usage_requirements: "", brand: "", contact: "", email: "", website: "", campaign: "", description: ""
+  brand: "", contact: "", email: "", website: "",
+  budget: "", deliverables: "", deadline: "", usage_requirements: ""
 };
-const campaignTypes = ["Sponsored post", "UGC", "Affiliate", "Event", "Product launch", "Other"];
 const steps = [
-  { label: "Campaign", title: "What do you have in mind?", description: "Share the idea, even if it’s still taking shape." },
-  { label: "Scope & budget", title: "Let’s talk about the details.", description: "A little context helps set the right expectations." },
-  { label: "Contact", title: "Who’s behind the brief?", description: "Leave your details so the creator can get back to you." }
+  { label: "Contact", title: "Who’s behind the brief?", description: "Leave your details so the creator can get back to you." },
+  { label: "Scope & budget", title: "Let’s talk about the details.", description: "A little context helps set the right expectations." }
 ];
 
 export default function PublicWorkWithMe() {
@@ -52,10 +50,26 @@ export default function PublicWorkWithMe() {
   useEffect(() => { if (submitError) errorRef.current?.focus(); }, [submitError]);
 
   const update = (key, value) => setForm((previous) => ({ ...previous, [key]: value }));
+
+  const goToStep = (target) => {
+    if (target === 1 && step === 0) {
+      if (!form.brand.trim() || !form.contact.trim() || !form.email.trim()) {
+        setSubmitError("Please fill in your brand name, name, and email address first.");
+        return;
+      }
+      setSubmitError("");
+    }
+    setStep(target);
+  };
+
   const submit = async (event) => {
     event.preventDefault();
     if (saving) return;
-    if (step < steps.length - 1) { setStep((current) => current + 1); return; }
+    if (step < steps.length - 1) {
+      setSubmitError("");
+      setStep((current) => current + 1);
+      return;
+    }
     setSaving(true);
     setSubmitError("");
     try {
@@ -93,7 +107,7 @@ export default function PublicWorkWithMe() {
             </div>
             <Link to={profilePath}>View creator profile <Arrow /></Link>
           </section>
-          <div className="cb-guidance"><span className="cb-kicker">A USEFUL BRIEF INCLUDES</span><ul><li><span>01</span>The idea and the goal</li><li><span>02</span>Deliverables and timing</li><li><span>03</span>A budget or a starting point</li></ul><p>You don’t need every detail figured out. Add what you know.</p></div>
+          <div className="cb-guidance"><span className="cb-kicker">A USEFUL BRIEF INCLUDES</span><ul><li><span>01</span>Who you are and how to reply</li><li><span>02</span>Deliverables, timing and budget</li></ul><p>You don’t need every detail figured out. Add what you know.</p></div>
           <div className="cb-sidebar-note"><span aria-hidden="true">↗</span><p>Your request goes directly to {name}’s collaboration inbox.</p></div>
         </aside>
 
@@ -104,36 +118,29 @@ export default function PublicWorkWithMe() {
             <p>Your collaboration request has been sent to {name}. They can reply using the email you provided.</p>
             <Link to={profilePath} className="cb-primary">Back to creator profile <Arrow /></Link>
           </div> : <>
-            <nav className="cb-steps" aria-label="Brief steps"><ol>{steps.map((item, index) => <li key={item.label}><button type="button" aria-current={step === index ? "step" : undefined} onClick={() => setStep(index)} disabled={saving}><span className={`cb-step-number ${step > index ? "is-done" : ""}`}>{step > index ? "✓" : `0${index + 1}`}</span><span>{item.label}</span></button></li>)}</ol></nav>
-            <div className="cb-step-heading"><span className="cb-step-count">STEP 0{step + 1} / 03</span><h2 ref={headingRef} tabIndex={-1}>{steps[step].title}</h2><p>{steps[step].description}</p></div>
+            <nav className="cb-steps" aria-label="Brief steps"><ol>{steps.map((item, index) => <li key={item.label}><button type="button" aria-current={step === index ? "step" : undefined} onClick={() => goToStep(index)} disabled={saving}><span className={`cb-step-number ${step > index ? "is-done" : ""}`}>{step > index ? "✓" : `0${index + 1}`}</span><span>{item.label}</span></button></li>)}</ol></nav>
+            <div className="cb-step-heading"><span className="cb-step-count">STEP 0{step + 1} / 02</span><h2 ref={headingRef} tabIndex={-1}>{steps[step].title}</h2><p>{steps[step].description}</p></div>
 
             <form onSubmit={submit}>
               <fieldset className="cb-fields" disabled={saving}>
                 <legend className="cb-sr-only">{steps[step].label}</legend>
                 {step === 0 && <>
-                  <BriefField name="campaign" label="Campaign name"><input name="campaign" maxLength={180} placeholder="e.g. Summer collection launch" value={form.campaign} onChange={(e) => update("campaign", e.target.value)} /></BriefField>
-                  <fieldset className="cb-type-group"><legend>Collaboration type <span>Optional</span></legend><div className="cb-type-options">{campaignTypes.map((type) => <label key={type}><input type="radio" name="campaign_type" value={type} checked={form.campaign_type === type} onChange={() => update("campaign_type", type)} /><span>{type}</span><span className="cb-radio-mark" aria-hidden="true" /></label>)}</div></fieldset>
-                  <BriefField name="platform" label="Platform"><input name="platform" list="cb-platforms" maxLength={80} placeholder="e.g. Instagram, YouTube" value={form.platform} onChange={(e) => update("platform", e.target.value)} /></BriefField>
-                  <datalist id="cb-platforms">{["Instagram", "YouTube", "TikTok", "X / Twitter", "LinkedIn", "Multiple platforms"].map((platform) => <option key={platform} value={platform} />)}</datalist>
-                  <BriefField name="description" label="The idea" hint="The goal, the audience, and what you’d like to create."><textarea name="description" rows={4} maxLength={2000} placeholder="Give me a little context about your campaign…" value={form.description} onChange={(e) => update("description", e.target.value)} /></BriefField>
-                </>}
-                {step === 1 && <>
-                  <div className="cb-field-grid"><BriefField name="budget" label="Budget range"><input name="budget" maxLength={80} placeholder="e.g. ₹10,000–₹25,000" value={form.budget} onChange={(e) => update("budget", e.target.value)} /></BriefField><BriefField name="deadline" label="Campaign deadline"><input name="deadline" type="date" value={form.deadline} onChange={(e) => update("deadline", e.target.value)} /></BriefField></div>
-                  <BriefField name="deliverables" label="Deliverables" hint="Formats, quantities, and anything you already have planned."><textarea name="deliverables" rows={3} maxLength={1000} placeholder="e.g. 1 Reel and 3 Stories on Instagram" value={form.deliverables} onChange={(e) => update("deliverables", e.target.value)} /></BriefField>
-                  <BriefField name="usage_requirements" label="Usage rights & requirements" hint="Paid ads, exclusivity, licensing, or other expectations."><textarea name="usage_requirements" rows={3} maxLength={1000} placeholder="e.g. Organic use for 30 days, no exclusivity" value={form.usage_requirements} onChange={(e) => update("usage_requirements", e.target.value)} /></BriefField>
-                  <p className="cb-optional-note">Still working out the scope? You can leave these details open.</p>
-                </>}
-                {step === 2 && <>
                   <BriefField name="brand" label="Brand / company name" required><input name="brand" autoComplete="organization" required maxLength={150} placeholder="Your brand or company" value={form.brand} onChange={(e) => update("brand", e.target.value)} /></BriefField>
                   <div className="cb-field-grid"><BriefField name="contact" label="Your name" required><input name="contact" autoComplete="name" required maxLength={150} placeholder="Full name" value={form.contact} onChange={(e) => update("contact", e.target.value)} /></BriefField><BriefField name="email" label="Email address" required><input name="email" autoComplete="email" type="email" required maxLength={180} placeholder="you@company.com" value={form.email} onChange={(e) => update("email", e.target.value)} /></BriefField></div>
                   <BriefField name="website" label="Website"><input name="website" autoComplete="url" inputMode="url" maxLength={300} placeholder="Your website or brand’s social profile" value={form.website} onChange={(e) => update("website", e.target.value)} /></BriefField>
-                  {(form.campaign || form.campaign_type || form.platform || form.budget || form.description) && <div className="cb-review"><div><span className="cb-kicker">YOUR BRIEF, AT A GLANCE</span><button type="button" onClick={() => setStep(0)}>Edit brief <span aria-hidden="true">↗</span></button></div><strong>{form.campaign || form.campaign_type || "New collaboration"}</strong>{(form.campaign_type || form.platform || form.budget) && <p>{[form.campaign_type, form.platform, form.budget].filter(Boolean).join(" · ")}</p>}{form.description && <p className="cb-review-description">{form.description}</p>}</div>}
+                </>}
+                {step === 1 && <>
+                  <div className="cb-field-grid"><BriefField name="budget" label="Budget range"><input name="budget" maxLength={80} placeholder="e.g. ₹10,000 - ₹25,000" value={form.budget} onChange={(e) => update("budget", e.target.value)} /></BriefField><BriefField name="deadline" label="Campaign deadline"><input name="deadline" type="date" value={form.deadline} onChange={(e) => update("deadline", e.target.value)} /></BriefField></div>
+                  <BriefField name="deliverables" label="Deliverables" hint="Formats, quantities, and anything you already have planned."><textarea name="deliverables" rows={3} maxLength={1000} placeholder="e.g. 1 Reel and 3 Stories on Instagram" value={form.deliverables} onChange={(e) => update("deliverables", e.target.value)} /></BriefField>
+                  <BriefField name="usage_requirements" label="Usage rights & requirements" hint="Paid ads, exclusivity, licensing, or other expectations."><textarea name="usage_requirements" rows={3} maxLength={1000} placeholder="e.g. Organic use for 30 days, no exclusivity" value={form.usage_requirements} onChange={(e) => update("usage_requirements", e.target.value)} /></BriefField>
+                  <p className="cb-optional-note">Still working out the scope? You can leave these details open.</p>
+                  {(form.brand || form.contact || form.email) && <div className="cb-review"><div><span className="cb-kicker">CONTACT DETAILS</span><button type="button" onClick={() => setStep(0)}>Edit contact <span aria-hidden="true">↗</span></button></div><strong>{form.brand}</strong><p>{[form.contact, form.email].filter(Boolean).join(" · ")}</p></div>}
                 </>}
               </fieldset>
 
               {submitError && <div className="cb-error" role="alert" ref={errorRef} tabIndex={-1}>{submitError}</div>}
-              <div className="cb-form-footer"><button className="cb-previous" type="button" onClick={() => setStep((current) => current - 1)} disabled={step === 0 || saving}><span aria-hidden="true">←</span> Back</button><button className="cb-primary" type="submit" disabled={saving}>{saving ? "Sending brief…" : step === 2 ? "Send collaboration request" : "Continue"}{!saving && <Arrow />}</button></div>
-              <p className="cb-footer-note">{step === 2 ? "Fields marked * are required. Your contact details are shared with the creator." : "Your progress is kept while you move between steps."}</p>
+              <div className="cb-form-footer"><button className="cb-previous" type="button" onClick={() => setStep((current) => current - 1)} disabled={step === 0 || saving}><span aria-hidden="true">←</span> Back</button><button className="cb-primary" type="submit" disabled={saving}>{saving ? "Sending brief…" : step === 1 ? "Send collaboration request" : "Continue"}{!saving && <Arrow />}</button></div>
+              <p className="cb-footer-note">{step === 0 ? "Fields marked * are required. Your contact details are shared with the creator." : "All scope fields are optional. Your progress is kept between steps."}</p>
             </form>
           </>}
         </section>

@@ -4,7 +4,8 @@ import {
   dealCreatedTemplate,
   passwordResetOtpTemplate,
   paymentActivatedTemplate,
-  signupTemplate
+  signupTemplate,
+  subscriptionUpdatedTemplate
 } from "../utils/email.templates.js";
 
 const logEmailError = (event, err, meta = {}) => {
@@ -54,5 +55,13 @@ export const sendPaymentActivatedEmail = async ({ to, username, planType, planEx
     to,
     ...paymentActivatedTemplate({ username, planType, planExpiry, amount, currency }),
     event: "subscription_payment_success",
+    meta: { userId }
+  });
+
+export const sendSubscriptionUpdatedEmail = async ({ to, username, action, planExpiry, userId }) =>
+  sendEmail({
+    to,
+    ...subscriptionUpdatedTemplate({ username, action, planExpiry }),
+    event: `subscription_${action}`,
     meta: { userId }
   });

@@ -19,9 +19,19 @@
 .billing-plan-card ul { color: #334155; line-height: 1.8; margin: 0; padding-left: 18px; }
 .billing-current { color: #0f766e; }
 .billing-note { margin-top: 16px; padding: 22px; }
+.billing-sub-controls { align-items: center; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; display: flex; gap: 18px; justify-content: space-between; margin-bottom: 16px; padding: 24px; }
+.billing-sub-controls h2 { font-size: 20px; font-weight: 900; margin: 4px 0 6px; }
+.billing-sub-controls p { color: #64748b; margin: 0; }
+.billing-sub-buttons { align-items: center; display: flex; flex-wrap: wrap; gap: 10px; }
+.billing-toggle-btn { background: #0f3d2e; border: 1px solid #0f3d2e; border-radius: 12px; color: #fff; font-weight: 800; padding: 10px 14px; }
+.billing-toggle-btn.off { background: #fff; color: #111827; border-color: #cbd5e1; }
+.billing-ghost-btn { background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; color: #111827; font-weight: 800; padding: 10px 14px; }
+.billing-danger-btn { background: #b42318; border: 1px solid #b42318; border-radius: 12px; color: #fff; font-weight: 800; padding: 10px 14px; }
+.billing-cancel-confirm { align-items: center; display: flex; flex-wrap: wrap; gap: 8px; }
+.billing-cancel-confirm span { color: #b42318; font-size: 13px; font-weight: 700; }
 .billing-support { color: #64748b; margin: 18px 0 0; text-align: center; }
 @media (max-width: 720px) {
   .billing-page { padding: 16px 12px 36px; }
-  .billing-header, .billing-overview { align-items: stretch; flex-direction: column; }
+  .billing-header, .billing-overview, .billing-sub-controls { align-items: stretch; flex-direction: column; }
   .billing-grid { grid-template-columns: 1fr; }
 }

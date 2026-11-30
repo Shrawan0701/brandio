@@ -140,7 +140,7 @@ export default function Contracts() {
         <title>Contracts - Brandio</title>
         <meta
           name="description"
-          content="Track brand deal contracts — awaiting signature, signed, expiring soon and expired."
+          content="Track brand deal contracts: awaiting signature, signed, expiring soon and expired."
         />
       </Helmet>
 
@@ -264,7 +264,7 @@ export default function Contracts() {
         )}
 
         <p className="ct-fineprint ct-fineprint-page">
-          Signature status is creator-marked tracking only — Brandio does not
+          Signature status is creator-marked tracking only. Brandio does not
           provide legal e-signatures.
         </p>
       </div>

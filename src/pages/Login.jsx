@@ -11,6 +11,7 @@ export default function Login() {
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [toast, setToast] = useState(null);
   const [submitting, setSubmitting] = useState(false);
 
@@ -20,12 +21,11 @@ export default function Login() {
     setSubmitting(true);
 
     try {
-      const res = await api.post("/auth/login", { email, password });
-
+      const res = await api.post("/auth/login", { email: email.trim(), password });
       const restoredUser = await finishAuth(res.data?.token);
       if (!restoredUser) throw new Error("Unable to restore session");
 
-      navigate("/dashboard", { replace: true }); // 🔥 FORCE REDIRECT
+      navigate("/dashboard", { replace: true });
     } catch {
       setToast({
         type: "error",
@@ -45,33 +45,64 @@ export default function Login() {
         />
       )}
 
-      <AuthLayout title="Sign in to Brandio">
-        <form onSubmit={submit}>
-          <input
-            placeholder="Email address"
-            onChange={(e) => setEmail(e.target.value)}
-          />
-
-         <input
-  type="password"
-  name="password"
-  placeholder="Password"
-  autoComplete="new-password"
-  onChange={(e) => setPassword(e.target.value)}
-/>
-
-
-          <div className="auth-link">
-            <Link to="/forgot-password">Forgot password?</Link>
+      <AuthLayout
+        eyebrow="Sign In"
+        title="Welcome back"
+        subtitle="Open your creator deals, deliverables, and cashflow workspace."
+      >
+        <form className="ba-form" onSubmit={submit}>
+          <div className="ba-field">
+            <label htmlFor="login-email">Email address</label>
+            <input
+              id="login-email"
+              name="email"
+              type="email"
+              className="ba-input"
+              placeholder="you@gmail.com"
+              value={email}
+              autoComplete="username"
+              spellCheck={false}
+              enterKeyHint="next"
+              required
+              onChange={(e) => setEmail(e.target.value)}
+            />
           </div>
 
-          <button type="submit" disabled={submitting} aria-busy={submitting}>
-            {submitting ? <><span className="auth-submit-spinner" aria-hidden="true" />Signing in...</> : "Sign in"}
+          <div className="ba-field">
+            <label htmlFor="login-password">Password</label>
+            <div className="ba-input-wrap">
+              <input
+                id="login-password"
+                name="password"
+                type={showPassword ? "text" : "password"}
+                className="ba-input with-toggle"
+                placeholder="Enter your password"
+                value={password}
+                autoComplete="current-password"
+                enterKeyHint="done"
+                required
+                onChange={(e) => setPassword(e.target.value)}
+              />
+              <button
+                type="button"
+                className="ba-pass-toggle"
+                onClick={() => setShowPassword((v) => !v)}
+              >
+                {showPassword ? "Hide" : "Show"}
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" className="ba-submit" disabled={submitting} aria-busy={submitting}>
+            {submitting ? "Signing in..." : "Sign in"}
           </button>
         </form>
 
-        <div className="auth-link">
-          Don’t have an account? <Link to="/register">Create one</Link>
+        <div className="ba-links-row">
+          <Link to="/forgot-password">Forgot password?</Link>
+          <span>
+            New here? <Link to="/register">Create account</Link>
+          </span>
         </div>
       </AuthLayout>
     </>

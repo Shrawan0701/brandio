@@ -4,15 +4,22 @@ import { registerHooks } from "node:module";
 import { getPricing, FREE_DEAL_LIMIT, PLAN_MONTHS } from "../src/utils/pricing.js";
 import { assertCheckoutPrice, getDisplayPricing, isFreeDealLimitUsed } from "../../src/utils/pricing.js";
 
+process.env.DODO_PRODUCT_IN_MONTHLY = "pdt_in_m";
+process.env.DODO_PRODUCT_IN_QUARTERLY = "pdt_in_q";
+process.env.DODO_PRODUCT_IN_YEARLY = "pdt_in_y";
+process.env.DODO_PRODUCT_USD_MONTHLY = "pdt_usd_m";
+process.env.DODO_PRODUCT_USD_QUARTERLY = "pdt_usd_q";
+process.env.DODO_PRODUCT_USD_YEARLY = "pdt_usd_y";
+
 const state = {
-  user: { id: "user-1", country_code: "IN", plan: "free", plan_expiry: null, deal_creations_used: 0 },
+  user: { id: "user-1", username: "creator", email: "creator@example.test", country_code: "IN", plan: "free", plan_expiry: null, deal_creations_used: 0 },
   payments: [],
-  orders: []
+  sessions: []
 };
 
 const pool = {
   async query(sql, args = []) {
-    if (sql.includes("SELECT country_code")) return { rows: [state.user] };
+    if (sql.includes("FROM users WHERE id=$1")) return { rows: [state.user] };
     if (sql.includes("SET deal_creations_used = deal_creations_used + 1")) {
       assert.equal(sql.includes("deal_creations_used < $2"), true);
       const paid = state.user.plan === "pro" && (!state.user.plan_expiry || state.user.plan_expiry > new Date());
@@ -27,7 +34,14 @@ const pool = {
       async query(sql, args = []) {
         if (sql === "BEGIN" || sql === "COMMIT" || sql === "ROLLBACK" || sql.includes("pg_advisory_xact_lock")) return { rows: [] };
         if (sql.includes("SELECT id FROM payments")) {
-          return { rows: state.payments.filter((entry) => entry.paymentId === args[0] || entry.orderId === args[1]) };
+          return {
+            rows: state.payments.filter(
+              (entry) =>
+                entry.paymentId === args[0] ||
+                (args[1] && entry.sessionId === args[1]) ||
+                (args[2] && entry.webhookEventId === args[2])
+            )
+          };
         }
         if (sql.includes("UPDATE users")) {
           assert.equal(args[0], state.user.id);
@@ -39,7 +53,14 @@ const pool = {
           return { rows: [{ id: state.user.id }] };
         }
         if (sql.includes("INSERT INTO payments")) {
-          state.payments.push({ orderId: args[1], paymentId: args[2], amount: args[3], plan: args[5] });
+          state.payments.push({
+            sessionId: args[1],
+            paymentId: args[2],
+            webhookEventId: args[3],
+            amount: args[4],
+            currency: args[5],
+            plan: args[6]
+          });
           return { rows: [] };
         }
         throw new Error(`Unexpected transaction query: ${sql}`);
@@ -49,31 +70,45 @@ const pool = {
   }
 };
 
-const razorpay = {
-  orders: {
+const dodo = {
+  checkoutSessions: {
     async create(options) {
-      const order = { ...options, id: `order-${state.orders.length + 1}` };
-      state.orders.push(order);
-      return order;
+      const sessionId = `cks_${state.sessions.length + 1}`;
+      const session = {
+        ...options,
+        session_id: sessionId,
+        checkout_url: `https://test.checkout.dodopayments.com/session/${sessionId}`
+      };
+      state.sessions.push(session);
+      return session;
+    },
+    async retrieve(sessionId) {
+      const s = state.sessions.find((entry) => entry.session_id === sessionId);
+      return s ? { session_id: s.session_id, payment_id: s.payment_id || null, payment_status: s.payment_status || "succeeded" } : null;
+    }
+  },
+  payments: {
+    async retrieve(paymentId) {
+      return state.mockPayments?.[paymentId] || null;
     }
   }
 };
 
 globalThis.__brandioTestPool = pool;
-globalThis.__brandioTestRazorpay = razorpay;
+globalThis.__brandioTestDodo = dodo;
 registerHooks({
   resolve(specifier, context, nextResolve) {
     if (specifier === "../config/db.js") {
       return { url: "data:text/javascript,export default globalThis.__brandioTestPool", shortCircuit: true };
     }
-    if (specifier === "../config/razorpay.js") {
-      return { url: "data:text/javascript,export default globalThis.__brandioTestRazorpay", shortCircuit: true };
+    if (specifier === "../config/dodo.js") {
+      return { url: "data:text/javascript,export const DODO_ENVIRONMENT = 'test_mode'; export default globalThis.__brandioTestDodo", shortCircuit: true };
     }
     return nextResolve(specifier, context);
   }
 });
 
-const { createOrder, activateCapturedPayment } = await import("../src/services/payment.service.js");
+const { createCheckoutSession, activateDodoPayment } = await import("../src/services/payment.service.js");
 const { reserveDealCreation } = await import("../src/services/deals.service.js");
 
 test("all displayed paid prices match the checkout amounts", () => {
@@ -112,40 +147,67 @@ test("free accounts get one lifetime deal, even after deleting it", async () => 
   assert.equal(await reserveDealCreation("user-1"), null);
 });
 
-test("quarterly checkout uses the server price and grants three months only once", async () => {
-  state.user = { id: "user-1", country_code: "IN", plan: "free", plan_expiry: null };
+test("quarterly Dodo checkout uses server price and grants three months only once", async () => {
+  state.user = { id: "user-1", username: "creator", email: "creator@example.test", country_code: "IN", plan: "free", plan_expiry: null };
   state.payments = [];
-  state.orders = [];
-  const { order, pricing } = await createOrder("user-1", "quarterly");
-  assert.deepEqual(pricing, { amount: 119900, currency: "INR" });
-  assert.deepEqual(order.notes, { user_id: "user-1", plan: "quarterly" });
-  const payment = { id: "pay-1", order_id: order.id, status: "captured", amount: order.amount, currency: order.currency };
+  state.sessions = [];
+  const checkout = await createCheckoutSession("user-1", "quarterly", { platform: "mobile" });
+  assert.equal(checkout.amount, 119900);
+  assert.equal(checkout.currency, "INR");
+  assert.ok(checkout.checkoutUrl.includes(checkout.sessionId));
+  assert.ok(checkout.returnUrl.includes("dodo_mobile_return=1"));
 
-  const first = await activateCapturedPayment({ payment, order, userId: "user-1", planType: "quarterly" });
+  const createdSession = state.sessions[0];
+  assert.equal(createdSession.metadata.user_id, "user-1");
+  assert.equal(createdSession.metadata.plan, "quarterly");
+
+  const payment = {
+    payment_id: "pay_dodo_1",
+    status: "succeeded",
+    total_amount: checkout.amount,
+    currency: checkout.currency,
+    metadata: createdSession.metadata
+  };
+
+  const first = await activateDodoPayment({ payment, sessionId: checkout.sessionId, userId: "user-1", planType: "quarterly" });
   assert.equal(first.activated, true);
   assert.equal(state.payments.length, 1);
   assert.equal(state.payments[0].amount, 1199);
   const firstExpiry = state.user.plan_expiry.getTime();
-  const duplicate = await activateCapturedPayment({ payment, order, userId: "user-1", planType: "quarterly" });
+
+  const duplicate = await activateDodoPayment({ payment, sessionId: checkout.sessionId, userId: "user-1", planType: "quarterly" });
   assert.equal(duplicate.activated, false);
   assert.equal(state.user.plan_expiry.getTime(), firstExpiry);
 
-  const renewal = await createOrder("user-1", "monthly");
-  await activateCapturedPayment({
-    payment: { id: "pay-2", order_id: renewal.order.id, status: "captured", amount: renewal.order.amount, currency: "INR" },
-    order: renewal.order,
+  const renewal = await createCheckoutSession("user-1", "monthly");
+  await activateDodoPayment({
+    payment: {
+      payment_id: "pay_dodo_2",
+      status: "succeeded",
+      total_amount: renewal.amount,
+      currency: renewal.currency,
+      metadata: state.sessions[1].metadata
+    },
+    sessionId: renewal.sessionId,
     userId: "user-1",
     planType: "monthly"
   });
   assert.ok(state.user.plan_expiry.getTime() > firstExpiry);
 });
 
-test("captured payments cannot be applied to another account, plan, or amount", async () => {
-  const { order } = await createOrder("user-1", "yearly");
-  const payment = { id: "pay-3", order_id: order.id, status: "captured", amount: order.amount, currency: order.currency };
+test("succeeded Dodo payments cannot be applied to another account, plan, or underpaid amount", async () => {
+  const checkout = await createCheckoutSession("user-1", "yearly");
+  const payment = {
+    payment_id: "pay_dodo_3",
+    status: "succeeded",
+    total_amount: checkout.amount,
+    currency: checkout.currency,
+    metadata: state.sessions.at(-1).metadata
+  };
   const before = state.payments.length;
-  await assert.rejects(activateCapturedPayment({ payment, order, userId: "another-user", planType: "yearly" }), /account or plan/);
-  await assert.rejects(activateCapturedPayment({ payment, order, userId: "user-1", planType: "monthly" }), /account or plan/);
-  await assert.rejects(activateCapturedPayment({ payment: { ...payment, amount: 1 }, order, userId: "user-1", planType: "yearly" }), /full order amount/);
+  await assert.rejects(activateDodoPayment({ payment, sessionId: checkout.sessionId, userId: "another-user", planType: "yearly" }), /account or plan/);
+  await assert.rejects(activateDodoPayment({ payment, sessionId: checkout.sessionId, userId: "user-1", planType: "monthly" }), /account or plan/);
+  await assert.rejects(activateDodoPayment({ payment: { ...payment, total_amount: 100 }, sessionId: checkout.sessionId, userId: "user-1", planType: "yearly" }), /full plan amount/);
+  await assert.rejects(activateDodoPayment({ payment: { ...payment, status: "processing" }, sessionId: checkout.sessionId, userId: "user-1", planType: "yearly" }), /not succeeded/);
   assert.equal(state.payments.length, before);
 });

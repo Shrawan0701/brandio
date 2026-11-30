@@ -1,6 +1,7 @@
 import pool from "../config/db.js";
 import { ensurePublicSlugDB, updateProfileDB, updatePublicSlugDB } from "../services/profile.service.js";
 import cloudinary from "../config/cloudinary.js";
+import dodo from "../config/dodo.js";
 import { updateSocialLinksDB } from "../services/profile.service.js";
 import { validateSocialLinks } from "../utils/validateSocialLinks.js";
 
@@ -9,6 +10,7 @@ import { validateSocialLinks } from "../utils/validateSocialLinks.js";
 export const me = async (req, res) => {
   const { rows } = await pool.query(
     `SELECT id, username, email, plan, plan_expiry,
+            auto_renew, cancel_at_period_end, subscription_status, dodo_subscription_id,
             deal_creations_used,
             profile_image_url, social_links, country_code, public_slug,
             media_kit_enabled, media_kit
@@ -124,6 +126,50 @@ export const saveProfilePhoto = async (req, res) => {
   );
 
   res.json({ success: true, url: safeUrl });
+};
+
+export const deleteAccount = async (req, res, next) => {
+  const client = await pool.connect();
+  try {
+    await client.query("BEGIN");
+    const { rows } = await client.query(
+      `SELECT id, dodo_subscription_id FROM users WHERE id=$1`,
+      [req.user.id]
+    );
+    if (!rows.length) {
+      await client.query("ROLLBACK");
+      return res.status(404).json({ message: "Account not found" });
+    }
+
+    const subId = rows[0].dodo_subscription_id;
+    if (subId) {
+      try {
+        await dodo.subscriptions.update(subId, {
+          cancel_at_next_billing_date: true,
+          cancel_reason: "cancelled_by_customer",
+          cancellation_comment: "Account deleted by user"
+        });
+      } catch (err) {
+        console.error("DELETE_ACCOUNT_SUB_CANCEL_WARN:", err?.message || err);
+      }
+    }
+
+    await client.query(`DELETE FROM users WHERE id=$1`, [req.user.id]);
+    await client.query("COMMIT");
+
+    res
+      .clearCookie("token", {
+        httpOnly: true,
+        sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+        secure: process.env.NODE_ENV === "production"
+      })
+      .json({ deleted: true });
+  } catch (err) {
+    await client.query("ROLLBACK");
+    next(err);
+  } finally {
+    client.release();
+  }
 };
 
 

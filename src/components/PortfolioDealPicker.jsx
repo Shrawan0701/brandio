@@ -59,7 +59,7 @@ export default function PortfolioDealPicker({ onClose, onPick, onChanged }) {
             <h3>Add to portfolio</h3>
             <p>
               Pick a completed deal. Brand, platform and amount come straight
-              from the deal — you only add the showcase details.
+              from the deal; you only add the showcase details.
             </p>
           </div>
 

@@ -4,6 +4,11 @@ import {
   markNotificationReadDB,
   unreadCountDB
 } from "../services/notification.service.js";
+import {
+  registerPushTokenDB,
+  sendPushToUser,
+  unregisterPushTokenDB
+} from "../services/push.service.js";
 
 const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
@@ -50,5 +55,42 @@ export const markAllNotificationsRead = async (req, res) => {
   } catch (err) {
     console.error("READ ALL NOTIFICATIONS ERROR:", err);
     res.status(500).json({ message: "Could not update notifications" });
+  }
+};
+
+export const registerPushToken = async (req, res) => {
+  try {
+    const { token, platform, deviceName } = req.body || {};
+    const saved = await registerPushTokenDB(req.user.id, { token, platform, deviceName });
+    res.json({ registered: true, pushToken: saved });
+  } catch (err) {
+    if (err.status) return res.status(err.status).json({ message: err.message });
+    console.error("REGISTER PUSH TOKEN ERROR:", err);
+    res.status(500).json({ message: "Could not register push notifications" });
+  }
+};
+
+export const unregisterPushToken = async (req, res) => {
+  try {
+    const token = req.body?.token || req.query?.token;
+    const removed = await unregisterPushTokenDB(req.user.id, token);
+    res.json({ unregistered: true, removed });
+  } catch (err) {
+    console.error("UNREGISTER PUSH TOKEN ERROR:", err);
+    res.status(500).json({ message: "Could not unregister push notifications" });
+  }
+};
+
+export const sendTestPush = async (req, res) => {
+  try {
+    const result = await sendPushToUser(req.user.id, {
+      title: "Brandio Push Active",
+      body: "Instant reminders for deal payments, deliverables, and inbound brand leads are enabled.",
+      data: { actionUrl: "/notifications", type: "test_push" }
+    });
+    res.json(result);
+  } catch (err) {
+    console.error("TEST PUSH ERROR:", err);
+    res.status(500).json({ message: "Could not send test push notification" });
   }
 };

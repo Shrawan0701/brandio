@@ -101,7 +101,7 @@ export default function Deals() {
       {isFreeDealLimitUsed(user, deals.length) && (
         <section className="deals-paywall">
           <div>
-            <h2>Your 1 lifetime free deal has been used.</h2>
+            <h2>Your free deal has been used.</h2>
             <p>All features remain available for your existing deal. Deleting it does not reset your allowance. Upgrade to add more deals.</p>
           </div>
           <button onClick={() => navigate("/pricing")}>View plans</button>

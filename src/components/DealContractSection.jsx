@@ -93,7 +93,7 @@ export default function DealContractSection({ deal }) {
         <div>
           <h3 className="ct-section-title">Contract</h3>
           <p className="ct-section-sub">
-            Keep the deal paperwork attached — status tracking only.
+            Keep the deal paperwork attached (status tracking only).
           </p>
         </div>
         {!loading && !contract && (
