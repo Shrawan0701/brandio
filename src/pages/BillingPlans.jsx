@@ -25,11 +25,12 @@ export default function BillingPlans() {
   const handleUpgrade = async (planType) => {
     try {
       setLoadingPlan(planType);
-      await startUpgrade(planType, setUser, user.country_code);
-      setToast({ type: "success", message: "Payment successful. Your Pro access has been extended." });
+      const result = await startUpgrade(planType, setUser, user.country_code);
+      if (result) {
+        setToast({ type: "success", message: "Payment successful. Your Pro access has been extended." });
+      }
     } catch (err) {
       setToast({ type: "error", message: err.response?.data?.message || err.message || "Payment cancelled or failed" });
-    } finally {
       setLoadingPlan("");
     }
   };
