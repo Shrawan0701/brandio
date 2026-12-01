@@ -38,6 +38,7 @@ function resolveApiBaseUrl(): string {
   if (extra && typeof extra === "string" && !extra.includes("localhost")) {
     return extra.replace(/\/+$/, "");
   }
+  if (!__DEV__) return "https://api.brandio.space";
   if (Platform.OS === "android") return "http://10.0.2.2:5000";
   return "http://localhost:5000";
 }

@@ -30,7 +30,7 @@
       "expo-secure-store"
     ],
     "extra": {
-      "apiBaseUrl": "http://localhost:5000",
+      "apiBaseUrl": "https://api.brandio.space",
       "eas": {
         "projectId": "c63cfbaa-6d45-4581-855c-cb8931834cf8"
       }
