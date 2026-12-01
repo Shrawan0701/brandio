@@ -24,4 +24,4 @@ Disallow: /billing
 Disallow: /upgrade
 Disallow: /pricing
 
-Sitemap: https://www.brandio.world/sitemap.xml
+Sitemap: https://www.brandio.space/sitemap.xml

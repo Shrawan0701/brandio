@@ -1,7 +1,7 @@
 import { useState } from "react";
 import MarketingFooter from "../components/MarketingFooter";
 
-const SUPPORT_EMAIL = "support@brandio.world";
+const SUPPORT_EMAIL = "support@brandio.space";
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
@@ -77,7 +77,7 @@ export default function Contact() {
                   className="bm-btn bm-btn-ember"
                   style={{ width: "100%" }}
                 >
-                  Mail support@brandio.world
+                  Mail support@brandio.space
                 </a>
                 <button
                   type="button"

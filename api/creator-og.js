@@ -1,5 +1,5 @@
 const DEFAULT_API_BASE = "https://brandio.onrender.com";
-const SITE_ORIGIN = "https://www.brandio.world";
+const SITE_ORIGIN = "https://www.brandio.space";
 const FALLBACK_IMAGE = `${SITE_ORIGIN}/icons/brandio-ac89277368-512.png`;
 
 function escapeHtml(value) {

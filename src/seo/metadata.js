@@ -1,6 +1,6 @@
 import { ICONS } from './icons.js';
 
-export const SITE_URL = 'https://www.brandio.world';
+export const SITE_URL = 'https://www.brandio.space';
 
 export const PRIVATE_PATHS = [
   '/login',
@@ -29,7 +29,7 @@ export const PRIVATE_PATHS = [
 
 const CORE_KEYWORDS = [
   'Brandio',
-  'brandio.world',
+  'brandio.space',
   'brand deal tracker',
   'brand deal management software',
   'creator CRM',
@@ -141,11 +141,11 @@ export const PUBLIC_PAGES = {
   ],
   '/contact': [
     'Contact Brandio - Creator Support, Billing & Partnership Help',
-    'Reach the Brandio team at support@brandio.world for account help, billing questions, feature requests, creator onboarding, and partnership inquiries.',
+    'Reach the Brandio team at support@brandio.space for account help, billing questions, feature requests, creator onboarding, and partnership inquiries.',
     [
       'contact Brandio',
       'Brandio support',
-      'support@brandio.world',
+      'support@brandio.space',
       'creator CRM customer support',
       'Brandio billing help'
     ].join(', '),
@@ -207,7 +207,7 @@ const FAQ_SCHEMA_ITEMS = [
   },
   {
     q: 'How do brands send me inbound inquiries?',
-    a: 'Enable your Public Media Kit to publish your custom brandio.world link. Brands submit their contact details and campaign scope directly into your Inbox with instant alerts.'
+    a: 'Enable your Public Media Kit to publish your custom brandio.space link. Brands submit their contact details and campaign scope directly into your Inbox with instant alerts.'
   },
   {
     q: 'Can I delete my account and data?',
@@ -215,7 +215,7 @@ const FAQ_SCHEMA_ITEMS = [
   },
   {
     q: 'How do I reach support?',
-    a: 'Email support@brandio.world during our support hours (Mon - Sat, 09:00 - 18:00 UTC) and our team will assist you.'
+    a: 'Email support@brandio.space during our support hours (Mon - Sat, 09:00 - 18:00 UTC) and our team will assist you.'
   }
 ];
 
@@ -321,10 +321,10 @@ export function getPageSeo(pathname) {
           height: 512
         },
         description: 'Brand deal tracker, sponsorship management platform, and creator CRM built for content creators, influencers, and UGC specialists.',
-        email: 'support@brandio.world',
+        email: 'support@brandio.space',
         contactPoint: {
           '@type': 'ContactPoint',
-          email: 'support@brandio.world',
+          email: 'support@brandio.space',
           contactType: 'customer support',
           availableLanguage: ['English']
         }

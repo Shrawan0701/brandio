@@ -33,7 +33,7 @@ const SECTIONS = [
   },
   {
     title: "Contact",
-    body: "For questions regarding these terms, contact support@brandio.world (Mon - Sat, 09:00 - 18:00 UTC)."
+    body: "For questions regarding these terms, contact support@brandio.space (Mon - Sat, 09:00 - 18:00 UTC)."
   }
 ];
 
@@ -82,7 +82,7 @@ export default function TermsScreen({ navigation }: any) {
         <TactileButton
           title="Contact Support"
           variant="secondary"
-          onPress={() => Linking.openURL("mailto:support@brandio.world?subject=Terms%20Inquiry").catch(() => {})}
+          onPress={() => Linking.openURL("mailto:support@brandio.space?subject=Terms%20Inquiry").catch(() => {})}
         />
       </ScrollView>
     </ScreenContainer>

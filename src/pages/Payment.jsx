@@ -140,7 +140,7 @@ export default function Payment() {
             <div className="bf-legal-card">
               <h2>Auto-Renew & Easy Cancellation</h2>
               <p style={{ margin: 0 }}>
-                Toggle auto-renew off or cancel your subscription anytime directly inside Billing. You retain Pro access until the end of your paid period. Questions? Contact support@brandio.world.
+                Toggle auto-renew off or cancel your subscription anytime directly inside Billing. You retain Pro access until the end of your paid period. Questions? Contact support@brandio.space.
               </p>
             </div>
           </div>

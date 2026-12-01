@@ -162,7 +162,7 @@ export default function ProfileScreen({ navigation }: any) {
         <Card style={styles.sectionCard}>
           <Text style={[typo.h3, { marginBottom: 12 }]}>Identity & Public URL</Text>
           <FormField label="Username" value={username} onChangeText={setUsername} autoCapitalize="none" />
-          <FormField label="Public Slug (brandio.world/:slug)" value={slug} onChangeText={setSlug} autoCapitalize="none" />
+          <FormField label="Public Slug (brandio.space/:slug)" value={slug} onChangeText={setSlug} autoCapitalize="none" />
           <TactileButton
             title="Save Identity"
             variant="accent"

@@ -406,7 +406,7 @@ export default function Landing() {
                 <p>Share verified reach, selected portfolio campaigns, and fixed service tiers with a built-in brand brief.</p>
                 <div className="lx-band-visual" aria-hidden="true">
                   <div className="lx-mega-mono">6.8%</div>
-                  <span className="lx-tag">brandio.world/yourname</span>
+                  <span className="lx-tag">brandio.space/yourname</span>
                 </div>
               </article>
 

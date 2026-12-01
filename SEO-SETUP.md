@@ -1,6 +1,6 @@
 # Brandio app icons and public-page SEO
 
-Production origin: https://www.brandio.world
+Production origin: https://www.brandio.space
 
 The installed app uses exports of the existing public/brandio-logo.png, with
 192px and 512px icons, a separate Android maskable icon, an Apple touch icon,
@@ -28,7 +28,7 @@ workspace and creator URLs. The apex hostname redirects to www. Keep the www
 hostname configured to serve the app rather than redirect back to the apex.
 The existing Google Analytics ID G-FP5CR5HJ0R is preserved.
 
-After deployment, submit https://www.brandio.world/sitemap.xml in the verified
+After deployment, submit https://www.brandio.space/sitemap.xml in the verified
 Brandio Search Console property, and request indexing for the public pages.
 No Search Console submissions, DNS/account changes or deployments were made.
 

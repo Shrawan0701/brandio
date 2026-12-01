@@ -58,7 +58,7 @@ export default function InboundScreen({ navigation }: any) {
   const [convertDealOpen, setConvertDealOpen] = useState(false);
 
   const slug = user?.public_slug || user?.username || "creator";
-  const workUrl = `https://www.brandio.world/${slug}/work-with-me`;
+  const workUrl = `https://www.brandio.space/${slug}/work-with-me`;
 
   const load = useCallback(
     async (f = filter) => {

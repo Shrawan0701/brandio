@@ -30,12 +30,12 @@ const sections = [
   ],
   [
     "Data Security & Account Deletion",
-    "We use encrypted transport and industry-standard security measures to safeguard your data. You can permanently delete your account and all associated records anytime inside Studio on mobile or by contacting support@brandio.world.",
+    "We use encrypted transport and industry-standard security measures to safeguard your data. You can permanently delete your account and all associated records anytime inside Studio on mobile or by contacting support@brandio.space.",
     null
   ],
   [
     "Contact",
-    "If you have questions about this Privacy Policy, write to support@brandio.world (Mon - Sat, 09:00 - 18:00 UTC).",
+    "If you have questions about this Privacy Policy, write to support@brandio.space (Mon - Sat, 09:00 - 18:00 UTC).",
     null
   ]
 ];

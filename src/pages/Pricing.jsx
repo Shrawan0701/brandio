@@ -171,7 +171,7 @@ export default function Pricing() {
                 <Link to="/register" style={{ fontWeight: 700, color: "var(--yc-gold)" }}>
                   Create your free studio
                 </Link>{" "}
-                or write to <a href="mailto:support@brandio.world" style={{ color: "var(--yc-ivory)" }}>support@brandio.world</a> for help.
+                or write to <a href="mailto:support@brandio.space" style={{ color: "var(--yc-ivory)" }}>support@brandio.space</a> for help.
               </p>
             </div>
           </div>

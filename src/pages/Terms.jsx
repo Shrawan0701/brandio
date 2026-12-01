@@ -31,7 +31,7 @@ const sections = [
   ],
   [
     "Contact",
-    "For questions regarding these terms, contact support@brandio.world (Mon - Sat, 09:00 - 18:00 UTC).",
+    "For questions regarding these terms, contact support@brandio.space (Mon - Sat, 09:00 - 18:00 UTC).",
     null
   ]
 ];

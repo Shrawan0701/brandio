@@ -41,7 +41,7 @@ const FAQ_ITEMS = [
   {
     cat: "Workflow",
     q: "How do brands send me inbound inquiries?",
-    a: "Enable your Public Media Kit to publish your custom brandio.world link. Brands submit their contact details and campaign scope directly into your Inbox with instant alerts."
+    a: "Enable your Public Media Kit to publish your custom brandio.space link. Brands submit their contact details and campaign scope directly into your Inbox with instant alerts."
   },
   {
     cat: "Getting Started",
@@ -51,7 +51,7 @@ const FAQ_ITEMS = [
   {
     cat: "Getting Started",
     q: "How do I reach support?",
-    a: "Email support@brandio.world during our support hours (Mon - Sat, 09:00 - 18:00 UTC) and our team will assist you."
+    a: "Email support@brandio.space during our support hours (Mon - Sat, 09:00 - 18:00 UTC) and our team will assist you."
   }
 ];
 
@@ -121,7 +121,7 @@ export default function Faq() {
             {visible.length === 0 ? (
               <div className="bf-legal-card">
                 <p style={{ margin: 0 }}>
-                  No matching questions found. Try another keyword or contact support@brandio.world.
+                  No matching questions found. Try another keyword or contact support@brandio.space.
                 </p>
               </div>
             ) : (
@@ -150,7 +150,7 @@ export default function Faq() {
           >
             <div>
               <h2 style={{ fontFamily: "var(--yc-display)", margin: "0 0 4px" }}>Still have a question?</h2>
-              <p style={{ margin: 0, color: "var(--yc-muted)" }}>Write to support@brandio.world (Mon - Sat, 09:00 - 18:00 UTC).</p>
+              <p style={{ margin: 0, color: "var(--yc-muted)" }}>Write to support@brandio.space (Mon - Sat, 09:00 - 18:00 UTC).</p>
             </div>
             <Link to="/contact" className="bm-btn bm-btn-ivory">
               Contact support

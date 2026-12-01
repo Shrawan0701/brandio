@@ -38,7 +38,7 @@ const SECTIONS = [
   },
   {
     title: "Contact",
-    body: "Questions about privacy? Write to us at support@brandio.world (Mon - Sat, 09:00 - 18:00 UTC)."
+    body: "Questions about privacy? Write to us at support@brandio.space (Mon - Sat, 09:00 - 18:00 UTC)."
   }
 ];
 
@@ -87,7 +87,7 @@ export default function PrivacyPolicyScreen({ navigation }: any) {
         <TactileButton
           title="Contact Privacy Team"
           variant="secondary"
-          onPress={() => Linking.openURL("mailto:support@brandio.world?subject=Privacy%20Inquiry").catch(() => {})}
+          onPress={() => Linking.openURL("mailto:support@brandio.space?subject=Privacy%20Inquiry").catch(() => {})}
         />
       </ScrollView>
     </ScreenContainer>

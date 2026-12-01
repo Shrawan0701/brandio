@@ -134,7 +134,7 @@ export default function RegisterScreen({ navigation }: any) {
             <Floaty rotate={-5} delay={0} style={{ left: 4, top: 8 }}>
               <View style={[styles.ticket, { backgroundColor: "#FFFDF8" }]}>
                 <Text style={styles.tMeta}>PUBLIC MEDIA KIT</Text>
-                <Text style={styles.tTitle}>brandio.world/you</Text>
+                <Text style={styles.tTitle}>brandio.space/you</Text>
                 <Text style={styles.tSub}>Verified metrics & direct brand briefs</Text>
               </View>
             </Floaty>

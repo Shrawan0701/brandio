@@ -1,4 +1,4 @@
-const appUrl = process.env.APP_URL || "https://brandio.world";
+const appUrl = process.env.APP_URL || "https://brandio.space";
 
 const baseTemplate = ({ title, content, ctaText, ctaLink }) => `
 <!DOCTYPE html>

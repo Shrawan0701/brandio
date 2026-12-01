@@ -15,7 +15,7 @@ export const createCheckoutSession = async (userId, planType, { platform = "web"
   const pricing = getPricing(user.country_code, planType);
   const productId = getDodoProductId(user.country_code, planType);
 
-  const clientBase = (process.env.CLIENT_URL || "https://www.brandio.world").replace(/\/+$/, "");
+  const clientBase = (process.env.CLIENT_URL || "https://www.brandio.space").replace(/\/+$/, "");
   const queryFlag = platform === "mobile" ? "dodo_mobile_return=1" : "dodo_return=1";
   const returnUrl = `${clientBase}/billing?${queryFlag}&plan=${encodeURIComponent(planType)}`;
 

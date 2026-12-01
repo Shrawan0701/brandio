@@ -29,8 +29,8 @@ const configuredOrigins = (process.env.CORS_ORIGINS || "")
   .map((origin) => origin.trim())
   .filter(Boolean);
 const allowedOrigins = new Set([
-  "https://www.brandio.world",
-  "https://brandio.world",
+  "https://www.brandio.space",
+  "https://brandio.space",
   ...configuredOrigins
 ]);
 

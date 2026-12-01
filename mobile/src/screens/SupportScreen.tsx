@@ -8,7 +8,7 @@ import { Card, ScreenContainer, ScreenHeader } from "../components/UIPrimitives"
 import TactileButton from "../components/TactileButton";
 import { useToast } from "../context/ToastContext";
 
-const SUPPORT_EMAIL = "support@brandio.world";
+const SUPPORT_EMAIL = "support@brandio.space";
 
 const FAQS = [
   {

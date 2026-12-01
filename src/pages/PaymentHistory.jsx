@@ -205,7 +205,7 @@ export default function PaymentHistory() {
                     {copiedId === pid ? "Copied ID" : "Copy ID"}
                   </button>
                   <a
-                    href={`mailto:support@brandio.world?subject=${helpSubject}`}
+                    href={`mailto:support@brandio.space?subject=${helpSubject}`}
                     style={{
                       padding: "8px 13px",
                       borderRadius: "9px",
@@ -228,7 +228,7 @@ export default function PaymentHistory() {
 
       <p className="billing-support">
         Need help with a charge? Share your Payment ID at{" "}
-        <a href="mailto:support@brandio.world">support@brandio.world</a> (Mon - Sat UTC).
+        <a href="mailto:support@brandio.space">support@brandio.space</a> (Mon - Sat UTC).
       </p>
     </div>
   );

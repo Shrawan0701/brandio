@@ -1,4 +1,4 @@
-# Brandio (https://www.brandio.world)
+# Brandio (https://www.brandio.space)
 
 > Brandio is the Business OS, Brand Deal Tracker, and Creator CRM built for content creators, YouTubers, Instagram creators, TikTokers, UGC specialists, influencers, and talent managers to manage brand sponsorships, deliverables, contracts, media kits, and payments in one workspace.
 
@@ -7,12 +7,12 @@
 - **Deliverables & Proof Tracking**: Manage content deadlines, drafts, revisions, usage rights windows, and exclusivity clauses across YouTube, Instagram, TikTok, and UGC campaigns.
 - **Payment & Cashflow Ledger**: Monitor paid revenue, pending payouts, overdue brand invoices, recorded expenses, and suggested tax reserves in INR, USD, and global currencies.
 - **AI Deal & Contract Analyzer**: Upload PDF or DOCX brand briefs and contracts to extract deliverables, payment terms, usage rights, exclusivity clauses, and red flags before signing.
-- **Public Creator Media Kit & Work-With-Me Page**: Publish a custom `brandio.world/{username}` creator media kit and `brandio.world/{username}/work-with-me` collaboration brief form that sends inbound brand leads straight to your inbox.
+- **Public Creator Media Kit & Work-With-Me Page**: Publish a custom `brandio.space/{username}` creator media kit and `brandio.space/{username}/work-with-me` collaboration brief form that sends inbound brand leads straight to your inbox.
 - **Rate Intelligence & Deal ROI**: Calculate data-backed sponsorship quotes and measure true net profit and effective hourly rate per deal.
 - **Accountant & Manager Exports**: Export multi-section PDF analytics reports and full CSV spreadsheets.
 
 ## Platforms
-- Web app: https://www.brandio.world
+- Web app: https://www.brandio.space
 - Mobile apps: iOS and Android
 
 ## Pricing
@@ -20,12 +20,12 @@
 - **Brandio Pro**: Unlimited brand deals available on Monthly (INR 499 / USD 9), Quarterly (INR 1,199 / USD 25), and Yearly (INR 4,999 / USD 89) plans.
 
 ## Key Pages
-- Home: https://www.brandio.world/
-- Features: https://www.brandio.world/features
-- Pricing: https://www.brandio.world/payment
-- FAQ: https://www.brandio.world/faq
-- About: https://www.brandio.world/about
-- Contact: https://www.brandio.world/contact
+- Home: https://www.brandio.space/
+- Features: https://www.brandio.space/features
+- Pricing: https://www.brandio.space/payment
+- FAQ: https://www.brandio.space/faq
+- About: https://www.brandio.space/about
+- Contact: https://www.brandio.space/contact
 
 ## Contact
-- Support: support@brandio.world
+- Support: support@brandio.space

@@ -5,10 +5,10 @@
       "has": [
         {
           "type": "host",
-          "value": "brandio.world"
+          "value": "brandio.space"
         }
       ],
-      "destination": "https://www.brandio.world/:path*",
+      "destination": "https://www.brandio.space/:path*",
       "permanent": true
     }
   ],

@@ -10,8 +10,8 @@ export default function MarketingFooter() {
             <p>
               The operating studio for modern creator partnerships. Run every collaboration from pitch to payout cleanly.
             </p>
-            <a className="bm-footer-mail" href="mailto:support@brandio.world?subject=Brandio%20Support">
-              support@brandio.world · Mon - Sat UTC
+            <a className="bm-footer-mail" href="mailto:support@brandio.space?subject=Brandio%20Support">
+              support@brandio.space · Mon - Sat UTC
             </a>
           </div>
 

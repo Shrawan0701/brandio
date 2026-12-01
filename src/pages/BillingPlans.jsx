@@ -272,7 +272,7 @@ export default function BillingPlans() {
         <p>Every account can access all features. Pro adds unlimited deals.</p>
         <p>You can toggle auto-renew or cancel your subscription at any time while retaining Pro access through the end of your paid period.</p>
       </section>
-      <p className="billing-support">Contact <a href="mailto:support@brandio.world">support@brandio.world</a> for any help.</p>
+      <p className="billing-support">Contact <a href="mailto:support@brandio.space">support@brandio.space</a> for any help.</p>
       {toast && <Toast type={toast.type} message={toast.message} onClose={() => setToast(null)} />}
     </div>
   );

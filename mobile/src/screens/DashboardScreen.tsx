@@ -153,7 +153,7 @@ export default function DashboardScreen({ navigation }: any) {
   };
 
   const publicHandle = user?.public_slug || user?.username || "";
-  const mediaKitUrl = publicHandle ? `https://www.brandio.world/${publicHandle}` : "";
+  const mediaKitUrl = publicHandle ? `https://www.brandio.space/${publicHandle}` : "";
 
   const shareMediaKit = async () => {
     if (!mediaKitUrl) return;

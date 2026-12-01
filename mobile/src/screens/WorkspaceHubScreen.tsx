@@ -104,7 +104,7 @@ export default function WorkspaceHubScreen({ navigation }: any) {
     {
       group: "Support & Legal",
       items: [
-        { route: "Support", title: "Support", desc: "Mail support@brandio.world · Mon - Sat UTC", icon: HelpCircle, color: colors.accentBright },
+        { route: "Support", title: "Support", desc: "Mail support@brandio.space · Mon - Sat UTC", icon: HelpCircle, color: colors.accentBright },
         { route: "PrivacyPolicy", title: "Privacy Policy", desc: "How your data is collected and protected", icon: ShieldCheck, color: colors.emeraldBright },
         { route: "Terms", title: "Terms & Conditions", desc: "Service usage and subscription terms", icon: FileCheck2, color: colors.textSecondary }
       ]

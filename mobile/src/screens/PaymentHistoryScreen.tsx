@@ -59,8 +59,8 @@ export default function PaymentHistoryScreen({ navigation }: any) {
 
   const emailSupport = (pid: string) => {
     const subject = encodeURIComponent(`Brandio Billing Help - Payment ID ${pid}`);
-    Linking.openURL(`mailto:support@brandio.world?subject=${subject}`).catch(() => {
-      showToast("Email support@brandio.world with your Payment ID", "info");
+    Linking.openURL(`mailto:support@brandio.space?subject=${subject}`).catch(() => {
+      showToast("Email support@brandio.space with your Payment ID", "info");
     });
   };
 

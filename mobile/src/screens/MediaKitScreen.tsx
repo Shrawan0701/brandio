@@ -164,7 +164,7 @@ export default function MediaKitScreen({ navigation }: any) {
 
   const publicHandle =
     creator?.public_slug || creator?.username || user?.public_slug || user?.username || "";
-  const publicUrl = publicHandle ? `https://www.brandio.world/${publicHandle}` : "";
+  const publicUrl = publicHandle ? `https://www.brandio.space/${publicHandle}` : "";
 
   const selectedIds = useMemo(
     () => new Set((kit.selected_portfolio_ids || []).map(Number)),
