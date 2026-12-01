@@ -294,7 +294,23 @@ export const handleSubscriptionWebhook = async (eventType, data = {}) => {
   if (!rows.length) return null;
   const userId = rows[0].id;
 
-  if (eventType === "subscription.active" || eventType === "subscription.renewed") {
+  if (eventType === "subscription.active") {
+    await pool.query(
+      `UPDATE users
+       SET subscription_status = 'active',
+           auto_renew = CASE WHEN $3::boolean IS NOT NULL THEN NOT $3::boolean ELSE TRUE END,
+           cancel_at_period_end = COALESCE($3::boolean, FALSE),
+           dodo_subscription_id = COALESCE($2, dodo_subscription_id)
+       WHERE id = $1`,
+      [
+        userId,
+        subId,
+        typeof data?.cancel_at_next_billing_date === "boolean"
+          ? data.cancel_at_next_billing_date
+          : null
+      ]
+    );
+  } else if (eventType === "subscription.renewed") {
     const nextBilling = data?.next_billing_date ? new Date(data.next_billing_date) : null;
     await pool.query(
       `UPDATE users

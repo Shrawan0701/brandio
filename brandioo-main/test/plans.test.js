@@ -20,6 +20,16 @@ const state = {
 const pool = {
   async query(sql, args = []) {
     if (sql.includes("FROM users WHERE id=$1")) return { rows: [state.user] };
+    if (sql.includes("FROM users") && sql.includes("dodo_subscription_id = $2")) {
+      return state.user.id === args[0] || (args[1] && state.user.dodo_subscription_id === args[1])
+        ? { rows: [{ id: state.user.id }] }
+        : { rows: [] };
+    }
+    if (sql.includes("UPDATE users") && sql.includes("SET subscription_status = 'active'")) {
+      assert.equal(sql.includes("plan_expiry"), false);
+      state.user.dodo_subscription_id = args[1] || state.user.dodo_subscription_id;
+      return { rows: [] };
+    }
     if (sql.includes("SET deal_creations_used = deal_creations_used + 1")) {
       assert.equal(sql.includes("deal_creations_used < $2"), true);
       const paid = state.user.plan === "pro" && (!state.user.plan_expiry || state.user.plan_expiry > new Date());
@@ -108,7 +118,7 @@ registerHooks({
   }
 });
 
-const { createCheckoutSession, activateDodoPayment } = await import("../src/services/payment.service.js");
+const { createCheckoutSession, activateDodoPayment, handleSubscriptionWebhook } = await import("../src/services/payment.service.js");
 const { reserveDealCreation } = await import("../src/services/deals.service.js");
 
 test("all displayed paid prices match the checkout amounts", () => {
@@ -210,4 +220,47 @@ test("succeeded Dodo payments cannot be applied to another account, plan, or und
   await assert.rejects(activateDodoPayment({ payment: { ...payment, total_amount: 100 }, sessionId: checkout.sessionId, userId: "user-1", planType: "yearly" }), /full plan amount/);
   await assert.rejects(activateDodoPayment({ payment: { ...payment, status: "processing" }, sessionId: checkout.sessionId, userId: "user-1", planType: "yearly" }), /not succeeded/);
   assert.equal(state.payments.length, before);
+});
+
+test("subscription.active arriving before payment.succeeded grants 3 months once, not 6 months", async () => {
+  state.user = {
+    id: "user-1",
+    username: "creator",
+    email: "creator@example.test",
+    country_code: "IN",
+    plan: "free",
+    plan_expiry: null,
+    dodo_subscription_id: null
+  };
+  state.payments = [];
+  state.sessions = [];
+
+  const checkout = await createCheckoutSession("user-1", "quarterly");
+  const nextBilling = new Date();
+  nextBilling.setUTCMonth(nextBilling.getUTCMonth() + 3);
+
+  await handleSubscriptionWebhook("subscription.active", {
+    subscription_id: "sub_early_1",
+    metadata: { user_id: "user-1" },
+    next_billing_date: nextBilling.toISOString(),
+    cancel_at_next_billing_date: false
+  });
+  assert.equal(state.user.plan_expiry, null);
+
+  await activateDodoPayment({
+    payment: {
+      payment_id: "pay_order_1",
+      subscription_id: "sub_early_1",
+      status: "succeeded",
+      total_amount: checkout.amount,
+      currency: checkout.currency,
+      metadata: state.sessions[0].metadata
+    },
+    sessionId: checkout.sessionId,
+    userId: "user-1",
+    planType: "quarterly"
+  });
+
+  const daysGranted = (state.user.plan_expiry.getTime() - Date.now()) / (1000 * 60 * 60 * 24);
+  assert.ok(daysGranted >= 88 && daysGranted <= 93, `Expected ~90 days, got ${daysGranted}`);
 });
