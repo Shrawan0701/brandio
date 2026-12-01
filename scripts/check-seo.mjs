@@ -24,7 +24,7 @@ for (const path of Object.keys(PUBLIC_PAGES)) {
   assert.ok(html.includes(`${SITE_URL}${path}`), `Canonical missing: ${path}`);
   assert.ok(html.includes('<h1'), `Public content missing: ${path}`);
   assert.ok(!html.includes('content="noindex'), `Public page marked noindex: ${path}`);
-  assert.ok(html.includes('G-FP5CR5HJ0R'), `Existing Analytics tag lost: ${path}`);
+  assert.ok(html.includes('G-3FPC5C9TJ5') && html.includes('GTM-NT5J8CQQ'), `Analytics tag missing: ${path}`);
   const structured = html.match(/<script[^>]*id="page-structured-data"[^>]*>([\s\S]*?)<\/script>/)?.[1];
   assert.ok(JSON.parse(structured)['@graph'].length > 0);
   assert.ok(sitemap.includes(`<loc>${SITE_URL}${path}</loc>`));
