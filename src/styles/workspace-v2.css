@@ -1,0 +1,965 @@
+/* ==========================================================================
+   BRANDIO WORKSPACE V2 - SUNLIT STUDIO EDITION
+   Scoped strictly to .app-shell (authenticated workspace pages only).
+   Leaves Public Landing, Auth, Public Media Kit, and Work With Me untouched.
+   ========================================================================== */
+
+.app-shell {
+  --wv-bg: #f7f4ee;
+  --wv-surface: #ffffff;
+  --wv-sand: #efeae0;
+  --wv-soft: #f5f1e8;
+  --wv-ink: #141210;
+  --wv-ink-2: #524d45;
+  --wv-muted: #787268;
+  --wv-line: rgba(20, 18, 16, 0.09);
+  --wv-line-strong: rgba(20, 18, 16, 0.16);
+
+  --wv-coral: #ff5b3a;
+  --wv-coral-dark: #e54728;
+  --wv-mango: #ffb21e;
+  --wv-lime: #c8f33b;
+  --wv-emerald: #15803d;
+  --wv-danger: #dc2626;
+
+  --wv-display: "Bricolage Grotesque", "Geist", system-ui, sans-serif;
+  --wv-sans: "Geist", "Inter", system-ui, -apple-system, sans-serif;
+  --wv-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+  --wv-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --ui-bg: var(--wv-bg);
+  --ui-surface: var(--wv-surface);
+  --ui-text: var(--wv-ink);
+  --ui-accent: var(--wv-coral);
+
+  background: var(--wv-bg) !important;
+  color: var(--wv-ink) !important;
+  font-family: var(--wv-sans) !important;
+}
+
+.app-shell *,
+.app-shell *::before,
+.app-shell *::after {
+  font-family: var(--wv-sans) !important;
+}
+
+/* ==========================================================================
+   SIDEBAR NAVIGATION
+   ========================================================================== */
+.app-shell .app-sidebar {
+  background: var(--wv-surface) !important;
+  border-right: 1px solid var(--wv-line) !important;
+  box-shadow: 4px 0 24px -18px rgba(20, 18, 16, 0.12) !important;
+}
+
+.app-shell .app-brand strong {
+  font-family: var(--wv-display) !important;
+  font-weight: 800 !important;
+  font-size: 18px !important;
+  letter-spacing: -0.03em !important;
+  color: var(--wv-ink) !important;
+}
+
+.app-shell .app-brand small {
+  color: var(--wv-muted) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em !important;
+}
+
+.app-shell .app-nav section > p {
+  font-family: var(--wv-mono) !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.09em !important;
+  text-transform: uppercase !important;
+  color: var(--wv-muted) !important;
+  margin-bottom: 6px !important;
+}
+
+.app-shell .app-nav a {
+  color: var(--wv-ink-2) !important;
+  border-radius: 12px !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  padding: 9px 11px !important;
+  transition: background 0.16s ease, color 0.16s ease, transform 0.16s var(--wv-ease) !important;
+}
+
+.app-shell .app-nav a > span {
+  font-family: var(--wv-mono) !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  background: var(--wv-soft) !important;
+  color: var(--wv-ink-2) !important;
+  border-radius: 7px !important;
+  min-width: 26px !important;
+  height: 24px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: background 0.16s ease, color 0.16s ease !important;
+}
+
+.app-shell .app-nav a:hover {
+  background: var(--wv-soft) !important;
+  color: var(--wv-ink) !important;
+}
+
+.app-shell .app-nav a:hover > span {
+  background: var(--wv-sand) !important;
+  color: var(--wv-ink) !important;
+}
+
+.app-shell .app-nav a.active {
+  background: var(--wv-ink) !important;
+  color: #fbf8f3 !important;
+  box-shadow: 0 10px 22px -14px rgba(20, 18, 16, 0.55) !important;
+}
+
+.app-shell .app-nav a.active > span {
+  background: var(--wv-lime) !important;
+  color: var(--wv-ink) !important;
+}
+
+/* ==========================================================================
+   TOPBAR & MOBILE TOPBAR
+   ========================================================================== */
+.app-shell .app-topbar,
+.app-shell .app-mobile-topbar {
+  background: rgba(247, 244, 238, 0.88) !important;
+  backdrop-filter: blur(18px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+  border-bottom: 1px solid var(--wv-line) !important;
+}
+
+.app-shell .app-topbar > div:first-child span {
+  font-family: var(--wv-mono) !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  color: var(--wv-muted) !important;
+}
+
+.app-shell .app-topbar > div:first-child h1 {
+  font-family: var(--wv-display) !important;
+  font-weight: 800 !important;
+  font-size: 20px !important;
+  letter-spacing: -0.03em !important;
+  color: var(--wv-ink) !important;
+}
+
+.app-shell .app-search {
+  background: var(--wv-surface) !important;
+  border: 1px solid var(--wv-line-strong) !important;
+  border-radius: 999px !important;
+  color: var(--wv-ink) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  padding: 8px 16px !important;
+  transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s var(--wv-ease) !important;
+}
+
+.app-shell .app-search:hover {
+  background: var(--wv-ink) !important;
+  border-color: var(--wv-ink) !important;
+  color: #fbf8f3 !important;
+  transform: translateY(-1px) !important;
+}
+
+.app-shell .notif-bell {
+  background: var(--wv-surface) !important;
+  border: 1px solid var(--wv-line-strong) !important;
+  border-radius: 12px !important;
+  transition: border-color 0.16s ease, transform 0.16s ease !important;
+}
+
+.app-shell .notif-bell:hover {
+  border-color: var(--wv-ink) !important;
+  transform: translateY(-1px) !important;
+}
+
+.app-shell .app-avatar {
+  background: var(--wv-ink) !important;
+  color: var(--wv-lime) !important;
+  border: 1px solid var(--wv-ink) !important;
+  border-radius: 12px !important;
+  font-family: var(--wv-display) !important;
+  font-weight: 800 !important;
+  transition: background 0.16s ease, color 0.16s ease, transform 0.16s ease !important;
+}
+
+.app-shell .app-avatar:hover {
+  background: var(--wv-coral) !important;
+  border-color: var(--wv-coral) !important;
+  color: #ffffff !important;
+  transform: translateY(-1px) !important;
+}
+
+/* ==========================================================================
+   MAIN CONTENT CANVAS & WORKSPACE PAGES
+   ========================================================================== */
+.app-shell .app-main,
+.app-shell .app-content {
+  background:
+    radial-gradient(680px 260px at 94% 0%, rgba(255, 178, 30, 0.13), transparent 72%),
+    radial-gradient(520px 240px at 65% 0%, rgba(255, 91, 58, 0.06), transparent 70%),
+    var(--wv-bg) !important;
+}
+
+.app-shell .overview-page,
+.app-shell .app-content .workspace-page,
+.app-shell .dash-page,
+.app-shell .deals-page,
+.app-shell .brand-crm-page,
+.app-shell .del-page,
+.app-shell .money-page,
+.app-shell .ct-page,
+.app-shell .inb-page,
+.app-shell .pf-page,
+.app-shell .rate-page,
+.app-shell .da-page,
+.app-shell .dw-page,
+.app-shell .profile-page,
+.app-shell .billing-page,
+.app-shell .bi-page,
+.app-shell .roi-page {
+  --ws-bg: transparent;
+  --ws-surface: #ffffff;
+  --ws-ink: #141210;
+  --ws-text: #524d45;
+  --ws-muted: #787268;
+  --ws-line: rgba(20, 18, 16, 0.09);
+  --ws-accent: #141210;
+  --ws-soft: #f5f1e8;
+  --ov-ink: #141210;
+  --ov-muted: #6b655c;
+  --ov-line: rgba(20, 18, 16, 0.09);
+  --ov-accent: #ff5b3a;
+
+  background: transparent !important;
+  color: var(--wv-ink) !important;
+}
+
+/* Crisp Editorial Headings & Typography */
+.app-shell .overview-page h1,
+.app-shell .app-content .workspace-page .ws-page-header h1,
+.app-shell .app-content h1 {
+  font-family: var(--wv-display) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.04em !important;
+  color: var(--wv-ink) !important;
+  font-size: clamp(26px, 2.5vw, 34px) !important;
+  line-height: 1.12 !important;
+}
+
+.app-shell .overview-page .ov-greeting-dot,
+.app-shell .app-content .workspace-page .ws-title-dot {
+  color: var(--wv-coral) !important;
+}
+
+.app-shell .overview-page h2,
+.app-shell .app-content .workspace-page h2,
+.app-shell .app-content h2 {
+  font-family: var(--wv-display) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em !important;
+  color: var(--wv-ink) !important;
+}
+
+.app-shell .overview-page .ov-date,
+.app-shell .app-content .workspace-page .ws-eyebrow {
+  font-family: var(--wv-mono) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: var(--wv-muted) !important;
+  letter-spacing: 0.04em !important;
+}
+
+.app-shell .overview-page .ov-header p,
+.app-shell .app-content .workspace-page .ws-page-header p {
+  color: var(--wv-ink-2) !important;
+  font-size: 14px !important;
+  line-height: 1.55 !important;
+}
+
+/* ==========================================================================
+   PRIMARY & SECONDARY BUTTONS (Zero muted lavender)
+   ========================================================================== */
+.app-shell .overview-page .ov-button-primary,
+.app-shell .app-content .workspace-page :is(
+  .ws-primary,
+  .rate-primary,
+  .da-primary,
+  .pf-cta,
+  .ct-btn-primary,
+  .profile-panel-actions button,
+  .profile-save-wide,
+  .billing-actions button,
+  .billing-plan-card button,
+  .mk-button-primary
+) {
+  background: var(--wv-ink) !important;
+  border: 1px solid var(--wv-ink) !important;
+  color: #fbf8f3 !important;
+  border-radius: 12px !important;
+  font-weight: 700 !important;
+  font-size: 13px !important;
+  padding: 10px 18px !important;
+  box-shadow: 0 10px 22px -12px rgba(20, 18, 16, 0.5) !important;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s var(--wv-ease), box-shadow 0.18s ease !important;
+}
+
+.app-shell .overview-page .ov-button-primary:hover:not(:disabled),
+.app-shell .app-content .workspace-page :is(
+  .ws-primary,
+  .rate-primary,
+  .da-primary,
+  .pf-cta,
+  .ct-btn-primary,
+  .profile-panel-actions button,
+  .profile-save-wide,
+  .billing-actions button,
+  .billing-plan-card button,
+  .mk-button-primary
+):hover:not(:disabled) {
+  background: var(--wv-coral) !important;
+  border-color: var(--wv-coral) !important;
+  color: #ffffff !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 14px 28px -12px rgba(255, 91, 58, 0.55) !important;
+}
+
+.app-shell .overview-page .ov-button-secondary,
+.app-shell .app-content .workspace-page .ws-secondary,
+.app-shell .app-content .workspace-page .billing-actions a {
+  background: var(--wv-surface) !important;
+  border: 1px solid var(--wv-line-strong) !important;
+  color: var(--wv-ink) !important;
+  border-radius: 12px !important;
+  font-weight: 600 !important;
+  font-size: 13px !important;
+  padding: 10px 16px !important;
+  transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease !important;
+}
+
+.app-shell .overview-page .ov-button-secondary:hover,
+.app-shell .app-content .workspace-page .ws-secondary:hover,
+.app-shell .app-content .workspace-page .billing-actions a:hover {
+  background: var(--wv-soft) !important;
+  border-color: var(--wv-ink) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* ==========================================================================
+   ELEVATED CARDS, STAT TILES & PANELS
+   ========================================================================== */
+.app-shell .ov-metric,
+.app-shell .ov-panel,
+.app-shell .app-content .workspace-page .ws-stat,
+.app-shell .app-content .workspace-page :is(
+  .brand-workspace,
+  .brand-list,
+  .money-panel,
+  .bi-panel,
+  .ct-row-card,
+  .pf-card,
+  .rate-panel,
+  .da-panel,
+  .profile-panel,
+  .profile-preview,
+  .billing-overview,
+  .billing-sub-controls,
+  .billing-plan-card,
+  .billing-note,
+  .dw-panel,
+  .cr-section,
+  .cr-row-half,
+  .mk-editor-section,
+  .media-kit-side section,
+  .inb-card,
+  .deal-card,
+  .deals-row-card
+) {
+  background: var(--wv-surface) !important;
+  border: 1px solid var(--wv-line) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 4px 18px -12px rgba(20, 18, 16, 0.12) !important;
+  transition: border-color 0.18s ease, transform 0.18s var(--wv-ease), box-shadow 0.18s ease !important;
+}
+
+.app-shell .ov-metric:hover,
+.app-shell .app-content .workspace-page .ws-stat:hover,
+.app-shell .app-content .workspace-page .billing-plan-card:hover {
+  border-color: var(--wv-line-strong) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 16px 32px -18px rgba(20, 18, 16, 0.2) !important;
+}
+
+.app-shell .billing-plan-card.featured {
+  border: 1.5px solid var(--wv-ink) !important;
+  box-shadow: 0 18px 36px -20px rgba(20, 18, 16, 0.28) !important;
+}
+
+.app-shell .overview-page .ov-metric > strong,
+.app-shell .app-content .workspace-page .ws-stat > strong,
+.app-shell .overview-page .ov-revenue-summary strong {
+  font-family: var(--wv-display) !important;
+  font-weight: 800 !important;
+  color: var(--wv-ink) !important;
+  font-variant-numeric: tabular-nums !important;
+  letter-spacing: -0.04em !important;
+}
+
+.app-shell .overview-page .ov-metric-top > span:first-child,
+.app-shell .app-content .workspace-page .ws-stat-top > span:first-child,
+.app-shell .overview-page .ov-revenue-summary span {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: var(--wv-ink-2) !important;
+}
+
+.app-shell .overview-page .ov-metric-note,
+.app-shell .app-content .workspace-page .ws-stat > small,
+.app-shell .overview-page .ov-panel-heading p {
+  font-size: 12px !important;
+  color: var(--wv-muted) !important;
+}
+
+/* Vibrant Sunlit Icon Chips */
+.app-shell .ov-metric-icon,
+.app-shell .app-content .workspace-page .ws-stat-icon {
+  background: #fff0e8 !important;
+  color: var(--wv-coral) !important;
+  border-radius: 10px !important;
+  width: 34px !important;
+  height: 34px !important;
+}
+
+.app-shell .ov-tone-amber .ov-metric-icon,
+.app-shell .app-content .workspace-page .ws-tone-amber .ws-stat-icon {
+  background: #fff4d6 !important;
+  color: #b45309 !important;
+}
+
+.app-shell .ov-tone-green .ov-metric-icon,
+.app-shell .app-content .workspace-page .ws-tone-green .ws-stat-icon {
+  background: #e9fbe5 !important;
+  color: #15803d !important;
+}
+
+.app-shell .ov-tone-red .ov-metric-icon,
+.app-shell .app-content .workspace-page .ws-tone-red .ws-stat-icon {
+  background: #feeceb !important;
+  color: #dc2626 !important;
+}
+
+.app-shell .ov-tone-blue .ov-metric-icon,
+.app-shell .app-content .workspace-page .ws-tone-blue .ws-stat-icon {
+  background: var(--wv-soft) !important;
+  color: var(--wv-ink) !important;
+}
+
+/* ==========================================================================
+   CHARTS, PERIOD SWITCHERS, FILTER BARS & NOTES
+   ========================================================================== */
+.app-shell .ov-period {
+  background: var(--wv-soft) !important;
+  border: 1px solid var(--wv-line) !important;
+  border-radius: 10px !important;
+  padding: 3px !important;
+}
+
+.app-shell .overview-page .ov-period button {
+  border-radius: 7px !important;
+  color: var(--wv-ink-2) !important;
+  font-family: var(--wv-mono) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+}
+
+.app-shell .ov-period button[aria-pressed='true'] {
+  background: var(--wv-ink) !important;
+  color: #fbf8f3 !important;
+  box-shadow: 0 4px 10px -4px rgba(20, 18, 16, 0.4) !important;
+}
+
+.app-shell .ov-chart-bar {
+  fill: var(--wv-coral) !important;
+  opacity: 0.78;
+  transition: opacity 0.16s ease, fill 0.16s ease !important;
+}
+
+.app-shell .ov-chart-column.is-selected .ov-chart-bar,
+.app-shell .ov-chart-column:hover .ov-chart-bar {
+  fill: var(--wv-ink) !important;
+  opacity: 1;
+}
+
+.app-shell .ov-chart-caption i {
+  background: var(--wv-coral) !important;
+}
+
+.app-shell .ov-radar {
+  background: var(--wv-soft) !important;
+  border: 1px solid var(--wv-line) !important;
+  border-radius: 12px !important;
+}
+
+.app-shell .app-content .workspace-page :is(.deals-filters, .del-filters, .ct-filters, .pf-filters, .inb-filters) {
+  background: var(--wv-soft) !important;
+  border: 1px solid var(--wv-line) !important;
+  border-radius: 12px !important;
+  padding: 4px !important;
+}
+
+.app-shell .app-content .workspace-page :is(.deals-filters, .del-filters, .ct-filters, .pf-filters, .inb-filters) :is(button.active, .ct-filter-active) {
+  background: var(--wv-ink) !important;
+  border-color: var(--wv-ink) !important;
+  color: #fbf8f3 !important;
+  border-radius: 9px !important;
+}
+
+.app-shell .app-content .workspace-page :is(.deals-filters, .ct-filters, .pf-filters, .inb-filters) :is(button.active, .ct-filter-active) > span {
+  background: rgba(255, 255, 255, 0.18) !important;
+  color: #ffffff !important;
+}
+
+.app-shell .app-content .workspace-page .ws-note {
+  background: #fff7e6 !important;
+  border: 1px solid rgba(255, 178, 30, 0.35) !important;
+  border-radius: 14px !important;
+  color: var(--wv-ink) !important;
+}
+
+.app-shell .app-content .workspace-page .ws-note strong {
+  color: var(--wv-ink) !important;
+}
+
+.app-shell .app-content .workspace-page .ws-note p {
+  color: var(--wv-ink-2) !important;
+}
+
+/* ==========================================================================
+   INPUTS, SELECTS, SWITCHES & MODALS
+   ========================================================================== */
+.app-shell .app-content .workspace-page :is(input:not([type='checkbox']):not([type='radio']):not([type='file']), select, textarea) {
+  background: #fcfbf8 !important;
+  border: 1px solid var(--wv-line-strong) !important;
+  border-radius: 11px !important;
+  color: var(--wv-ink) !important;
+  font-size: 13.5px !important;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease !important;
+}
+
+.app-shell .app-content .workspace-page :is(input, textarea, select):focus {
+  background: #ffffff !important;
+  border-color: var(--wv-coral) !important;
+  box-shadow: 0 0 0 3px rgba(255, 91, 58, 0.16) !important;
+}
+
+.app-shell .app-content .workspace-page input[type='checkbox']:not(.mk-switch),
+.app-shell .app-content .workspace-page input[type='radio'] {
+  accent-color: var(--wv-coral) !important;
+}
+
+.app-shell .mk-switch:checked {
+  background: var(--wv-ink) !important;
+}
+
+.app-shell .app-content .workspace-page :is(.modal-card, .pf-modal, .ct-modal, .inb-modal, .deal-roi-modal-card) {
+  border-radius: 20px !important;
+  border: 1px solid var(--wv-line-strong) !important;
+  box-shadow: 0 28px 70px -20px rgba(20, 18, 16, 0.3) !important;
+}
+
+.app-shell .billing-plan-chip.pro {
+  background: var(--wv-lime) !important;
+  border-color: rgba(20, 18, 16, 0.16) !important;
+  color: var(--wv-ink) !important;
+}
+
+/* ==========================================================================
+   MOBILE WORKSPACE BOTTOM DOCK (Matches Native Mobile App)
+   ========================================================================== */
+@media (max-width: 980px) {
+  .app-shell .app-bottom-nav {
+    background: var(--wv-ink) !important;
+    border-top: 0 !important;
+    border-radius: 999px !important;
+    margin: 0 12px 10px !important;
+    padding: 6px !important;
+    box-shadow: 0 16px 36px -12px rgba(20, 18, 16, 0.55) !important;
+    left: 0 !important;
+    right: 0 !important;
+  }
+
+  .app-shell .app-bottom-nav a,
+  .app-shell .app-bottom-nav button {
+    color: rgba(251, 248, 243, 0.72) !important;
+    border-radius: 999px !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    padding: 9px 10px !important;
+  }
+
+  .app-shell .app-bottom-nav a.active {
+    background: var(--wv-lime) !important;
+    color: var(--wv-ink) !important;
+  }
+
+  /* Mobile Web Workspace Menu -> Rounded Bottom Sheet + 2-Column Grid */
+  .app-shell .app-mobile-drawer {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 1400 !important;
+    display: flex !important;
+    align-items: flex-end !important;
+    justify-content: center !important;
+  }
+
+  .app-shell .app-drawer-backdrop {
+    position: fixed !important;
+    inset: 0 !important;
+    background: rgba(20, 18, 16, 0.45) !important;
+    backdrop-filter: blur(4px) !important;
+    -webkit-backdrop-filter: blur(4px) !important;
+    border: 0 !important;
+    padding: 0 !important;
+  }
+
+  .app-shell .app-drawer-panel {
+    position: relative !important;
+    z-index: 2 !important;
+    width: 100% !important;
+    max-width: 540px !important;
+    height: auto !important;
+    max-height: 78svh !important;
+    margin: 0 !important;
+    border-radius: 26px 26px 0 0 !important;
+    background: #ffffff !important;
+    border-top: 1px solid rgba(20, 18, 16, 0.08) !important;
+    padding: 16px 16px calc(22px + env(safe-area-inset-bottom, 0px)) !important;
+    overflow-y: auto !important;
+    box-shadow: 0 -22px 54px -16px rgba(20, 18, 16, 0.32) !important;
+  }
+
+  .app-shell .app-drawer-panel::before {
+    content: "";
+    display: block;
+    width: 38px;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(20, 18, 16, 0.16);
+    margin: 0 auto 14px;
+  }
+
+  .app-shell .app-drawer-head {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding-bottom: 12px !important;
+    margin-bottom: 10px !important;
+    border-bottom: 1px solid rgba(20, 18, 16, 0.08) !important;
+  }
+
+  .app-shell .app-drawer-head button {
+    background: #f4efe6 !important;
+    color: #141210 !important;
+    border: 1px solid rgba(20, 18, 16, 0.1) !important;
+    border-radius: 999px !important;
+    padding: 6px 14px !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+  }
+
+  .app-shell .app-drawer-panel .app-nav {
+    gap: 12px !important;
+  }
+
+  .app-shell .app-drawer-panel .app-nav section {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 7px !important;
+    padding-top: 8px !important;
+    border-top: 1px solid rgba(20, 18, 16, 0.06) !important;
+  }
+
+  .app-shell .app-drawer-panel .app-nav section:first-child {
+    border-top: 0 !important;
+    padding-top: 0 !important;
+  }
+
+  .app-shell .app-drawer-panel .app-nav section > p {
+    grid-column: 1 / -1 !important;
+    margin: 2px 0 4px !important;
+    font-size: 10.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    color: #787268 !important;
+  }
+
+  .app-shell .app-drawer-panel .app-nav a {
+    padding: 9px 10px !important;
+    border-radius: 13px !important;
+    background: #faf7f2 !important;
+    border: 1px solid rgba(20, 18, 16, 0.06) !important;
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+    gap: 8px !important;
+  }
+
+  .app-shell .app-drawer-panel .app-nav a.active {
+    background: #141210 !important;
+    border-color: #141210 !important;
+    color: #fbf8f3 !important;
+  }
+}
+
+/* ==========================================================================
+   NOTIFICATION PORTAL (Rendered on document.body outside .app-shell)
+   ========================================================================== */
+.notif-mobile-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1990;
+  background: rgba(20, 18, 16, 0.32);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.notif-panel.notif-portal {
+  z-index: 2000 !important;
+  width: 380px;
+  max-width: calc(100vw - 24px);
+  max-height: min(520px, calc(100svh - 90px));
+  background: #ffffff;
+  border: 1px solid rgba(20, 18, 16, 0.1);
+  border-radius: 20px;
+  box-shadow: 0 28px 64px -20px rgba(20, 18, 16, 0.28), 0 2px 8px rgba(20, 18, 16, 0.06);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  font-family: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #141210;
+}
+
+.notif-panel.notif-portal.is-mobile {
+  position: fixed !important;
+  z-index: 2000 !important;
+  top: 68px !important;
+  left: 12px !important;
+  right: 12px !important;
+  width: auto !important;
+  max-width: none !important;
+  max-height: calc(100svh - 148px) !important;
+}
+
+.notif-panel.notif-portal .notif-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px;
+  background: #faf6ee;
+  border-bottom: 1px solid rgba(20, 18, 16, 0.08);
+}
+
+.notif-panel.notif-portal .notif-head-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.notif-panel.notif-portal .notif-head h2 {
+  margin: 0;
+  font-family: "Bricolage Grotesque", "Geist", sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #141210;
+}
+
+.notif-panel.notif-portal .notif-unread-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #ff5b3a;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.notif-panel.notif-portal .notif-read-all {
+  background: #ffffff;
+  color: #141210;
+  border: 1px solid rgba(20, 18, 16, 0.12);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.notif-panel.notif-portal .notif-read-all:hover:not(:disabled) {
+  background: #141210;
+  border-color: #141210;
+  color: #fbf8f3;
+}
+
+.notif-panel.notif-portal .notif-read-all:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.notif-panel.notif-portal .notif-list {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 6px;
+  gap: 4px;
+}
+
+.notif-panel.notif-portal .notif-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 12px 12px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.notif-panel.notif-portal .notif-item:hover {
+  background: #faf6ee;
+  border-color: rgba(20, 18, 16, 0.08);
+}
+
+.notif-panel.notif-portal .notif-item.unread {
+  background: #fff7f0;
+  border-color: rgba(255, 91, 58, 0.18);
+}
+
+.notif-panel.notif-portal .notif-item.unread:hover {
+  background: #ffefe2;
+}
+
+.notif-panel.notif-portal .notif-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  margin-top: 6px;
+  flex-shrink: 0;
+  background: rgba(20, 18, 16, 0.16);
+}
+
+.notif-panel.notif-portal .notif-item.unread .notif-dot {
+  background: #ff5b3a;
+  box-shadow: 0 0 0 3px rgba(255, 91, 58, 0.2);
+}
+
+.notif-panel.notif-portal .notif-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+
+.notif-panel.notif-portal .notif-row-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.notif-panel.notif-portal .notif-row-top strong {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #141210;
+  line-height: 1.3;
+}
+
+.notif-panel.notif-portal .notif-row-top small {
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 11px;
+  color: #787268;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.notif-panel.notif-portal .notif-body em {
+  font-style: normal;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #524d45;
+}
+
+.notif-panel.notif-portal .notif-view-tag {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  margin-top: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #f4efe6;
+  color: #141210;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.notif-panel.notif-portal .notif-more {
+  margin: 6px 6px 4px;
+  padding: 9px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(20, 18, 16, 0.1);
+  background: #faf6ee;
+  color: #141210;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.notif-panel.notif-portal .notif-more:hover {
+  background: #f0e8da;
+}
+
+.notif-panel.notif-portal .notif-empty,
+.notif-panel.notif-portal .notif-state {
+  padding: 28px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: #524d45;
+  font-size: 13px;
+}
+
+.notif-panel.notif-portal .notif-empty strong {
+  font-family: "Bricolage Grotesque", "Geist", sans-serif;
+  font-size: 15px;
+  color: #141210;
+}
+
+.notif-panel.notif-portal .notif-state button {
+  margin-top: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(20, 18, 16, 0.14);
+  background: #141210;
+  color: #fbf8f3;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}

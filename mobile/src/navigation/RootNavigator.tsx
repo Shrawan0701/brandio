@@ -12,7 +12,7 @@ import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import type { BottomTabBarProps } from "@react-navigation/bottom-tabs";
 import * as Notifications from "expo-notifications";
-import { Grid, Inbox, Layers, LayoutDashboard, Wallet } from "lucide-react-native";
+import { Grid, Inbox, Layers, LayoutDashboard, Sparkles } from "lucide-react-native";
 import { useTheme } from "../context/ThemeContext";
 import { useAuth } from "../context/AuthContext";
 import { LoadingBlock } from "../components/UIPrimitives";
@@ -61,7 +61,7 @@ function BrandTabBar({ state, navigation }: BottomTabBarProps) {
   const META: Record<string, { label: string; Icon: any }> = {
     DashboardTab: { label: "Overview", Icon: LayoutDashboard },
     DealsTab: { label: "Deals", Icon: Layers },
-    MoneyTab: { label: "Money", Icon: Wallet },
+    MediaKitTab: { label: "Media Kit", Icon: Sparkles },
     InboundTab: { label: "Inbox", Icon: Inbox },
     StudioTab: { label: "Studio", Icon: Grid }
   };
@@ -105,7 +105,7 @@ function MainTabs() {
     >
       <Tab.Screen name="DashboardTab" component={DashboardScreen} />
       <Tab.Screen name="DealsTab" component={DealsScreen} />
-      <Tab.Screen name="MoneyTab" component={MoneyScreen} />
+      <Tab.Screen name="MediaKitTab" component={MediaKitScreen} />
       <Tab.Screen name="InboundTab" component={InboundScreen} />
       <Tab.Screen name="StudioTab" component={WorkspaceHubScreen} />
     </Tab.Navigator>

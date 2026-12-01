@@ -86,9 +86,21 @@ export default function PublicWorkWithMe() {
   const name = creator?.display_name || creator?.username || "Creator";
   const publicHandle = creator?.public_slug || creator?.username || username;
   const profilePath = `/${publicHandle}`;
+  const creatorHeadline = creator?.headline || creator?.primary_niche || "";
+  const shareDescription = `Send a brand collaboration brief directly to ${name}${
+    creatorHeadline ? ` (${creatorHeadline})` : ""
+  } with your deliverables, timing, and budget.`;
 
   return <div className="collab-page">
-    <Helmet><title>Work with {name} - Brandio</title></Helmet>
+    <Helmet>
+      <title>Work with {name}</title>
+      <meta name="description" content={shareDescription} />
+      <meta property="og:title" content={`Work with ${name}`} />
+      <meta property="og:description" content={shareDescription} />
+      {creator?.profile_image_url && (
+        <meta property="og:image" content={creator.profile_image_url} />
+      )}
+    </Helmet>
     <header className="cb-topbar cb-container">
       <Link to={profilePath} className="cb-back-link"><span aria-hidden="true">←</span> Back to profile</Link>
       <Link to="/" className="cb-brand"><img src="/brandio-logo.png" alt="" />Brandio<span> / COLLABORATIONS</span></Link>

@@ -100,7 +100,7 @@ export default function AppLayout({ children }) {
           <nav className="app-bottom-nav" aria-label="Mobile primary navigation">
             <NavLink to="/dashboard" end>Overview</NavLink>
             <NavLink to="/deals">Deals</NavLink>
-            <NavLink to="/money">Money</NavLink>
+            <NavLink to="/media-kit">Media Kit</NavLink>
             <NavLink to="/inbound">Inbox</NavLink>
             <button onClick={() => setMenuOpen(true)}>More</button>
           </nav>

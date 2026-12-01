@@ -264,7 +264,7 @@ export default function MediaKitScreen({ navigation }: any) {
         eyebrow="Workspace"
         title="Media kit"
         subtitle={hasChanges ? "Unsaved changes" : "All changes saved"}
-        onBack={() => navigation.goBack()}
+        onBack={navigation.canGoBack() ? () => navigation.goBack() : undefined}
         rightSlot={
           <StatusBadge status={kit.enabled ? "published" : "pending"} />
         }

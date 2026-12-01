@@ -39,6 +39,7 @@ export function assertCheckoutPrice(countryCode, planType, checkout) {
 
 export function getPaidPlans(countryCode) {
   const pricing = getDisplayPricing(countryCode);
+  const isIn = countryCode === "IN";
   return [
     {
       id: "monthly",
@@ -52,6 +53,8 @@ export function getPaidPlans(countryCode) {
       id: "quarterly",
       name: "Pro Quarterly",
       price: pricing.quarterly,
+      originalPrice: isIn ? "₹1,499" : "$27",
+      savings: isIn ? "Save 20%" : "Save 7%",
       cadence: "every 3 months",
       description: "Keep your creator business moving for three months.",
       detail: "One payment for 3 months",
@@ -62,6 +65,8 @@ export function getPaidPlans(countryCode) {
       id: "yearly",
       name: "Pro Yearly",
       price: pricing.yearly,
+      originalPrice: isIn ? "₹5,999" : "$108",
+      savings: isIn ? "Save 17%" : "Save 18%",
       cadence: "per year",
       description: "A full year of Brandio in one payment.",
       detail: "One payment for 12 months"

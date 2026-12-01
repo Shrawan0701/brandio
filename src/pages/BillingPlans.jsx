@@ -219,7 +219,35 @@ export default function BillingPlans() {
               {plan.description && (
                 <p style={{ margin: "0 0 12px", fontSize: "13px", opacity: 0.78 }}>{plan.description}</p>
               )}
-              <h3>{plan.price}</h3>
+              <div style={{ display: "flex", alignItems: "baseline", flexWrap: "wrap", gap: "8px" }}>
+                <h3 style={{ margin: 0 }}>{plan.price}</h3>
+                {plan.originalPrice && (
+                  <span
+                    style={{
+                      fontSize: "15px",
+                      fontWeight: 600,
+                      color: "#787268",
+                      textDecoration: "line-through"
+                    }}
+                  >
+                    {plan.originalPrice}
+                  </span>
+                )}
+                {plan.savings && (
+                  <span
+                    style={{
+                      fontSize: "11px",
+                      fontWeight: 700,
+                      padding: "2px 8px",
+                      borderRadius: "999px",
+                      background: "#e9fbe5",
+                      color: "#15803d"
+                    }}
+                  >
+                    {plan.savings}
+                  </span>
+                )}
+              </div>
               <p style={{ marginBottom: "2px" }}>{plan.cadence}</p>
               <small style={{ fontSize: "12px", opacity: 0.72 }}>{plan.detail}</small>
             </div>

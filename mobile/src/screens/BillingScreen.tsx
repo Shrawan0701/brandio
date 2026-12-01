@@ -257,8 +257,37 @@ export default function BillingScreen({ navigation }: any) {
                 </Text>
               </View>
               <View style={{ alignItems: "flex-end" }}>
-                <Text style={[styles.planPrice, { color: colors.text }]}>{plan.price}</Text>
+                <View style={{ flexDirection: "row", alignItems: "baseline", gap: 6 }}>
+                  {plan.originalPrice ? (
+                    <Text
+                      style={{
+                        fontSize: 13,
+                        fontWeight: "600",
+                        color: colors.textMuted,
+                        textDecorationLine: "line-through"
+                      }}
+                    >
+                      {plan.originalPrice}
+                    </Text>
+                  ) : null}
+                  <Text style={[styles.planPrice, { color: colors.text }]}>{plan.price}</Text>
+                </View>
                 <Text style={[styles.planCadence, { color: colors.textMuted }]}>{plan.cadence}</Text>
+                {plan.savings ? (
+                  <View
+                    style={{
+                      marginTop: 4,
+                      paddingHorizontal: 7,
+                      paddingVertical: 2,
+                      borderRadius: 999,
+                      backgroundColor: colors.emeraldSoft
+                    }}
+                  >
+                    <Text style={{ fontSize: 10, fontWeight: "700", color: colors.emeraldBright }}>
+                      {plan.savings}
+                    </Text>
+                  </View>
+                ) : null}
               </View>
             </View>
 

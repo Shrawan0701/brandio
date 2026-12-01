@@ -1,0 +1,31 @@
+# Brandio (https://www.brandio.world)
+
+> Brandio is the Business OS, Brand Deal Tracker, and Creator CRM built for content creators, YouTubers, Instagram creators, TikTokers, UGC specialists, influencers, and talent managers to manage brand sponsorships, deliverables, contracts, media kits, and payments in one workspace.
+
+## Core Capabilities
+- **Brand Deal Pipeline & CRM**: Track every brand sponsorship from pitch and negotiation to signed, live, and paid, with repeat-brand history and payment speed insights.
+- **Deliverables & Proof Tracking**: Manage content deadlines, drafts, revisions, usage rights windows, and exclusivity clauses across YouTube, Instagram, TikTok, and UGC campaigns.
+- **Payment & Cashflow Ledger**: Monitor paid revenue, pending payouts, overdue brand invoices, recorded expenses, and suggested tax reserves in INR, USD, and global currencies.
+- **AI Deal & Contract Analyzer**: Upload PDF or DOCX brand briefs and contracts to extract deliverables, payment terms, usage rights, exclusivity clauses, and red flags before signing.
+- **Public Creator Media Kit & Work-With-Me Page**: Publish a custom `brandio.world/{username}` creator media kit and `brandio.world/{username}/work-with-me` collaboration brief form that sends inbound brand leads straight to your inbox.
+- **Rate Intelligence & Deal ROI**: Calculate data-backed sponsorship quotes and measure true net profit and effective hourly rate per deal.
+- **Accountant & Manager Exports**: Export multi-section PDF analytics reports and full CSV spreadsheets.
+
+## Platforms
+- Web app: https://www.brandio.world
+- Mobile apps: iOS and Android
+
+## Pricing
+- **Free Starter**: First brand deal free forever, including Media Kit, Rate Intelligence, AI Deal Analyzer, and PDF exports.
+- **Brandio Pro**: Unlimited brand deals available on Monthly (INR 499 / USD 9), Quarterly (INR 1,199 / USD 25), and Yearly (INR 4,999 / USD 89) plans.
+
+## Key Pages
+- Home: https://www.brandio.world/
+- Features: https://www.brandio.world/features
+- Pricing: https://www.brandio.world/payment
+- FAQ: https://www.brandio.world/faq
+- About: https://www.brandio.world/about
+- Contact: https://www.brandio.world/contact
+
+## Contact
+- Support: support@brandio.world

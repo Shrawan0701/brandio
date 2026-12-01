@@ -1,5 +1,27 @@
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /dashboard
+Disallow: /deals
+Disallow: /brands
+Disallow: /deliverables
+Disallow: /money
+Disallow: /analytics
+Disallow: /intelligence
+Disallow: /contracts
+Disallow: /portfolio
+Disallow: /media-kit
+Disallow: /inbound
+Disallow: /rates
+Disallow: /roi
+Disallow: /deal-analyzer
+Disallow: /profile
+Disallow: /billing
+Disallow: /upgrade
+Disallow: /pricing
 
 Sitemap: https://www.brandio.world/sitemap.xml

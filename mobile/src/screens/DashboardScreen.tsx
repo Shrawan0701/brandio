@@ -588,7 +588,7 @@ export default function DashboardScreen({ navigation }: any) {
           <Text style={[typo.h2, styles.sectionTitle]}>Money & reports</Text>
           <View style={styles.shortcutsRow}>
             {[
-              { label: "Money", sub: "Ledger & tax", Icon: Wallet, route: "MoneyTab" },
+              { label: "Money", sub: "Ledger & tax", Icon: Wallet, route: "Money" },
               { label: "Deal ROI", sub: "Hourly rate", Icon: TrendingUp, route: "Roi" },
               { label: "Analytics", sub: "PDF & charts", Icon: BarChart3, route: "Analytics" }
             ].map((sc) => {

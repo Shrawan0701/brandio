@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useNavigate } from "react-router-dom";
 import {
   fetchNotificationUnreadCount,
@@ -7,37 +8,32 @@ import {
   markNotificationRead
 } from "../lib/api";
 
-const relativeTime = (value) => {
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "";
-
-  const seconds = Math.max(1, Math.floor((Date.now() - date.getTime()) / 1000));
+function relativeTime(value) {
+  if (!value) return "";
+  const seconds = Math.max(0, Math.floor((Date.now() - new Date(value).getTime()) / 1000));
   if (seconds < 60) return "Just now";
-
   const minutes = Math.floor(seconds / 60);
-  if (minutes < 60) return `${minutes} minute${minutes === 1 ? "" : "s"} ago`;
-
+  if (minutes < 60) return `${minutes}m ago`;
   const hours = Math.floor(minutes / 60);
-  if (hours < 24) return `${hours} hour${hours === 1 ? "" : "s"} ago`;
-
+  if (hours < 24) return `${hours}h ago`;
   const days = Math.floor(hours / 24);
-  if (days === 1) return "Yesterday";
-  if (days < 30) return `${days} days ago`;
-
-  return date.toLocaleDateString();
-};
+  if (days < 7) return `${days}d ago`;
+  return new Date(value).toLocaleDateString();
+}
 
 export default function NotificationBell() {
   const navigate = useNavigate();
+  const buttonRef = useRef(null);
   const panelRef = useRef(null);
   const [open, setOpen] = useState(false);
-  const [notifications, setNotifications] = useState([]);
-  const [visibleCount, setVisibleCount] = useState(3);
-  const [unreadCount, setUnreadCount] = useState(0);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [notifications, setNotifications] = useState([]);
+  const [visibleCount, setVisibleCount] = useState(8);
+  const [unreadCount, setUnreadCount] = useState(0);
+  const [pos, setPos] = useState(null);
 
-  const loadCount = async () => {
+  const loadUnreadCount = async () => {
     try {
       const data = await fetchNotificationUnreadCount();
       setUnreadCount(data.count || 0);
@@ -52,60 +48,91 @@ export default function NotificationBell() {
     try {
       const data = await fetchNotifications({ limit: 30 });
       setNotifications(data.notifications || []);
-      await loadCount();
+      setVisibleCount(8);
     } catch {
-      setError("Couldn't load notifications.");
+      setError("Could not load notifications.");
     } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => {
-    loadCount();
-
-    const onFocus = () => loadCount();
+    loadUnreadCount();
+    const onFocus = () => loadUnreadCount();
+    const interval = setInterval(loadUnreadCount, 60000);
     window.addEventListener("focus", onFocus);
-    const interval = window.setInterval(loadCount, 120000);
-
     return () => {
+      clearInterval(interval);
       window.removeEventListener("focus", onFocus);
-      window.clearInterval(interval);
     };
   }, []);
 
   useEffect(() => {
     if (open) {
-      setVisibleCount(3);
       loadNotifications();
+      loadUnreadCount();
     }
   }, [open]);
 
+  useLayoutEffect(() => {
+    if (!open || typeof window === "undefined") return undefined;
+    const updatePos = () => {
+      if (window.innerWidth <= 768) {
+        setPos({ mobile: true });
+        return;
+      }
+      const rect = buttonRef.current?.getBoundingClientRect();
+      if (!rect) return;
+      const right = Math.max(16, window.innerWidth - rect.right);
+      const top = rect.bottom + 10;
+      setPos({ mobile: false, top, right });
+    };
+    updatePos();
+    window.addEventListener("resize", updatePos);
+    window.addEventListener("scroll", updatePos, true);
+    return () => {
+      window.removeEventListener("resize", updatePos);
+      window.removeEventListener("scroll", updatePos, true);
+    };
+  }, [open]);
+
   useEffect(() => {
-    const onPointerDown = (event) => {
-      if (panelRef.current && !panelRef.current.contains(event.target)) {
+    if (!open) return undefined;
+    const onOutside = (event) => {
+      const insideBtn = buttonRef.current?.contains(event.target);
+      const insidePanel = panelRef.current?.contains(event.target);
+      if (!insideBtn && !insidePanel) {
         setOpen(false);
       }
     };
-
-    if (open) document.addEventListener("mousedown", onPointerDown);
-    return () => document.removeEventListener("mousedown", onPointerDown);
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("mousedown", onOutside);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", onOutside);
+      document.removeEventListener("keydown", onKeyDown);
+    };
   }, [open]);
 
   const readAll = async () => {
     await markAllNotificationsRead();
-    setNotifications((items) => items.map((item) => ({
-      ...item,
-      read_at: item.read_at || new Date().toISOString()
-    })));
+    setNotifications((items) =>
+      items.map((item) => ({
+        ...item,
+        read_at: item.read_at || new Date().toISOString()
+      }))
+    );
     setUnreadCount(0);
   };
 
   const openNotification = async (notification) => {
     if (!notification.read_at) {
       const updated = await markNotificationRead(notification.id);
-      setNotifications((items) => items.map((item) => (
-        item.id === notification.id ? updated : item
-      )));
+      setNotifications((items) =>
+        items.map((item) => (item.id === notification.id ? updated : item))
+      );
       setUnreadCount((count) => Math.max(0, count - 1));
     }
 
@@ -113,9 +140,109 @@ export default function NotificationBell() {
     if (notification.action_url) navigate(notification.action_url);
   };
 
+  const panelNode =
+    open && typeof document !== "undefined"
+      ? createPortal(
+          <>
+            {pos?.mobile && (
+              <div
+                className="notif-mobile-backdrop"
+                onClick={() => setOpen(false)}
+                aria-hidden="true"
+              />
+            )}
+            <section
+              ref={panelRef}
+              className={`notif-panel notif-portal ${pos?.mobile ? "is-mobile" : ""}`}
+              style={
+                pos?.mobile
+                  ? undefined
+                  : {
+                      position: "fixed",
+                      top: `${pos?.top ?? 68}px`,
+                      right: `${pos?.right ?? 24}px`
+                    }
+              }
+              aria-label="Notifications"
+            >
+              <header className="notif-head">
+                <div className="notif-head-title">
+                  <h2>Notifications</h2>
+                  {unreadCount > 0 && (
+                    <span className="notif-unread-pill">{unreadCount} new</span>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  className="notif-read-all"
+                  onClick={readAll}
+                  disabled={!unreadCount}
+                >
+                  Mark all read
+                </button>
+              </header>
+
+              {loading && <div className="notif-state">Loading updates...</div>}
+
+              {!loading && error && (
+                <div className="notif-state">
+                  <p>{error}</p>
+                  <button type="button" onClick={loadNotifications}>
+                    Retry
+                  </button>
+                </div>
+              )}
+
+              {!loading && !error && notifications.length === 0 && (
+                <div className="notif-empty">
+                  <strong>You are all caught up.</strong>
+                  <span>Deal alerts, payment updates, and brand briefs will appear here.</span>
+                </div>
+              )}
+
+              {!loading && !error && notifications.length > 0 && (
+                <div className="notif-list">
+                  {notifications.slice(0, visibleCount).map((notification) => (
+                    <button
+                      type="button"
+                      key={notification.id}
+                      className={`notif-item ${notification.read_at ? "" : "unread"}`}
+                      onClick={() => openNotification(notification)}
+                    >
+                      <span className="notif-dot" aria-hidden="true" />
+                      <span className="notif-body">
+                        <span className="notif-row-top">
+                          <strong>{notification.title}</strong>
+                          <small>{relativeTime(notification.created_at)}</small>
+                        </span>
+                        <em>{notification.message}</em>
+                        {notification.action_url && (
+                          <span className="notif-view-tag">View -&gt;</span>
+                        )}
+                      </span>
+                    </button>
+                  ))}
+                  {notifications.length > visibleCount && (
+                    <button
+                      type="button"
+                      className="notif-more"
+                      onClick={() => setVisibleCount((c) => c + 10)}
+                    >
+                      Show more notifications
+                    </button>
+                  )}
+                </div>
+              )}
+            </section>
+          </>,
+          document.body
+        )
+      : null;
+
   return (
-    <div className="notif-wrap" ref={panelRef}>
+    <div className="notif-wrap">
       <button
+        ref={buttonRef}
         className="notif-bell"
         type="button"
         onClick={() => setOpen((value) => !value)}
@@ -125,62 +252,7 @@ export default function NotificationBell() {
         <span aria-hidden="true">🔔</span>
         {unreadCount > 0 && <strong>{unreadCount > 99 ? "99+" : unreadCount}</strong>}
       </button>
-
-      {open && (
-        <section className="notif-panel" aria-label="Notifications">
-          <header>
-            <h2>Notifications</h2>
-            <button type="button" onClick={readAll} disabled={!unreadCount}>
-              Mark all as read
-            </button>
-          </header>
-
-          {loading && <div className="notif-state">Loading notifications...</div>}
-
-          {!loading && error && (
-            <div className="notif-state">
-              <p>{error}</p>
-              <button type="button" onClick={loadNotifications}>Retry</button>
-            </div>
-          )}
-
-          {!loading && !error && notifications.length === 0 && (
-            <div className="notif-empty">
-              <strong>You're all caught up.</strong>
-              <span>Important updates will appear here.</span>
-            </div>
-          )}
-
-          {!loading && !error && notifications.length > 0 && (
-            <div className="notif-list">
-              {notifications.slice(0, visibleCount).map((notification) => (
-                <button
-                  type="button"
-                  key={notification.id}
-                  className={`notif-item ${notification.read_at ? "" : "unread"}`}
-                  onClick={() => openNotification(notification)}
-                >
-                  <span className="notif-dot" aria-hidden="true" />
-                  <span>
-                    <strong>{notification.title}</strong>
-                    <em>{notification.message}</em>
-                    <small>{relativeTime(notification.created_at)}</small>
-                  </span>
-                </button>
-              ))}
-              {visibleCount < notifications.length && (
-                <button
-                  type="button"
-                  className="notif-load-more"
-                  onClick={() => setVisibleCount((count) => Math.min(count + 6, notifications.length))}
-                >
-                  Load more
-                </button>
-              )}
-            </div>
-          )}
-        </section>
-      )}
+      {panelNode}
     </div>
   );
 }

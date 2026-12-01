@@ -54,13 +54,15 @@ export const register = async (req, res) => {
       actionUrl: "/deals"
     }).catch(() => {});
 
-    return res
-     .cookie("token", token, {
-  httpOnly: true,
-  sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
-      secure: process.env.NODE_ENV === "production"
+    const persistentCookie = {
+      httpOnly: true,
+      sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+      secure: process.env.NODE_ENV === "production",
+      maxAge: 400 * 24 * 60 * 60 * 1000
+    };
 
-      })
+    return res
+      .cookie("token", token, persistentCookie)
       .json({ ...user, token });
 
   } catch (err) {
@@ -93,7 +95,8 @@ export const login = async (req, res) => {
     .cookie("token", token, {
       httpOnly: true,
       sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
-      secure: process.env.NODE_ENV === "production"
+      secure: process.env.NODE_ENV === "production",
+      maxAge: 400 * 24 * 60 * 60 * 1000
     })
     .json({
       id: user.id,

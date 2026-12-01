@@ -18,7 +18,8 @@ import {
   ShieldCheck,
   Sparkles,
   Trash2,
-  TrendingUp
+  TrendingUp,
+  Wallet
 } from "lucide-react-native";
 import { useTheme } from "../context/ThemeContext";
 import { RADII, SPACING } from "../theme/tokens";
@@ -70,6 +71,7 @@ export default function WorkspaceHubScreen({ navigation }: any) {
     {
       group: "Execution & CRM",
       items: [
+        { route: "Money", title: "Money", desc: "Ledger, pending payouts & tax reserve", icon: Wallet, color: colors.emeraldBright },
         { route: "Brands", title: "Brands CRM", desc: "Repeat partners, history & payment speed", icon: Briefcase, color: colors.accentBright },
         { route: "Deliverables", title: "Deliverables", desc: "Global deadlines & approval statuses", icon: CheckSquare, color: colors.emeraldBright },
         { route: "Contracts", title: "Contracts", desc: "Agreements, uploads & signature status", icon: FileText, color: colors.amber }

@@ -117,6 +117,7 @@ export default function MoneyScreen({ navigation }: any) {
         eyebrow="Finance"
         title="Money"
         subtitle={`Cashflow & tax ledger in ${cur}`}
+        onBack={navigation.canGoBack() ? () => navigation.goBack() : undefined}
         rightSlot={
           <Pressable
             onPress={() => setSettingsOpen(true)}

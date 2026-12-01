@@ -134,8 +134,34 @@
       "destination": "/app.html"
     },
     {
+      "source": "/billing/history",
+      "destination": "/app.html"
+    },
+    {
       "source": "/deals/:path*",
       "destination": "/app.html"
+    },
+    {
+      "source": "/:username/work-with-me",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(WhatsApp|facebookexternalhit|Facebot|Twitterbot|LinkedInBot|TelegramBot|Slackbot|Discordbot|Applebot|iMessage|Pinterest).*"
+        }
+      ],
+      "destination": "/api/creator-og?username=:username&mode=work"
+    },
+    {
+      "source": "/:username",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(WhatsApp|facebookexternalhit|Facebot|Twitterbot|LinkedInBot|TelegramBot|Slackbot|Discordbot|Applebot|iMessage|Pinterest).*"
+        }
+      ],
+      "destination": "/api/creator-og?username=:username&mode=profile"
     },
     {
       "source": "/:username/work-with-me",
